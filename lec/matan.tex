@@ -2700,6 +2700,41 @@ $f(c) \le 0$. Аналогично, так как $f(b_n) > 0$ для любог
 \textbf{Д/з:} записать определение равномерной непрерывности и теорему Кантора.
 \end{hwbox}
 
+\lead{Решение д/з.}
+
+\begin{opr}
+\textbf{Определение.} Функция $f$ называется \emph{равномерно непрерывной} на множестве $X$, если для любого
+$\varepsilon > 0$ существует $\delta > 0$ такое, что для любых $x', x'' \in X$, удовлетворяющих условию
+$|x' - x''| < \delta$, выполняется неравенство $|f(x') - f(x'')| < \varepsilon$:
+\[
+  \forall \varepsilon > 0\ \exists \delta > 0\ \forall x', x'' \in X\
+  \bigl( |x' - x''| < \delta \rightarrow |f(x') - f(x'')| < \varepsilon \bigr).
+\]
+\end{opr}
+
+\imp Отличие от непрерывности в каждой точке: там $\delta$ зависит и от $\varepsilon$, и от точки $x_0$,
+а здесь одно $\delta(\varepsilon)$ годится сразу для всех точек $X$.
+
+\prim Функция $f(x) = \frac{1}{x}$ непрерывна на $(0; 1)$, но не равномерно: при $x' = \frac{1}{n}$,
+$x'' = \frac{1}{n + 1}$ расстояние $|x' - x''| \to 0$, а $|f(x') - f(x'')| = 1$.
+
+\begin{teor}{7 (Кантора)}
+  Функция, непрерывная на отрезке $[a; b]$, равномерно непрерывна на нём.
+\end{teor}
+
+\dok Предположим противное:
+\[
+  \exists \varepsilon_0 > 0\ \forall \delta > 0\ \exists x', x'' \in [a; b]\
+  \bigl( |x' - x''| < \delta \wedge |f(x') - f(x'')| \ge \varepsilon_0 \bigr).
+\]
+Берём $\delta = \frac{1}{n}$ и получаем $x_n'$, $x_n''$ с $|x_n' - x_n''| < \frac{1}{n}$ и
+$|f(x_n') - f(x_n'')| \ge \varepsilon_0$. Последовательность $(x_n')$ ограничена, по теореме
+Больцано--Вейерштрасса из неё можно выделить сходящуюся подпоследовательность $x_{n_k}' \to x_0$, причём
+$x_0 \in [a; b]$ (переход к пределу в неравенствах $a \le x_{n_k}' \le b$). Тогда и $x_{n_k}'' \to x_0$, так как
+$|x_{n_k}' - x_{n_k}''| < \frac{1}{n_k} \to 0$. По непрерывности $f$ (определение Гейне)
+$f(x_{n_k}') - f(x_{n_k}'') \to f(x_0) - f(x_0) = 0$, что противоречит
+$|f(x_{n_k}') - f(x_{n_k}'')| \ge \varepsilon_0$.\qedr
+
 % =====================================================================
 \section{Дифференциальное исчисление функции одной переменной}
 % =====================================================================
@@ -2811,6 +2846,702 @@ $S = S(t)$~--- путь, пройденный телом, $t$~--- время д�
 
 \subsection{Геометрический смысл производной}
 
-Возьмём на графике непрерывной функции $y = f(x)$\dots
+Возьмём на графике функции $y = f(x)$ точки $M_0(x_0; f(x_0))$ и
+$M_1(x_0 + \Delta x; f(x_0 + \Delta x))$. Обозначим через $\beta$ угол наклона
+секущей $M_0M_1$ к оси $Ox$. Тогда
+\[
+  \rtg\beta = \frac{\Delta y}{\Delta x}
+  = \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}.
+\]
+При $\Delta x \to 0$ точка $M_1$ стремится к $M_0$. Если существует конечная
+производная $f'(x_0)$, то секущая стремится к касательной в точке $M_0$.
+Пусть $\alpha$~--- угол наклона касательной. Тогда
+\[
+  k_{\text{кас}} = \rtg\alpha
+  = \lim_{\Delta x \to 0}\rtg\beta = f'(x_0).
+\]
+
+\begin{center}
+\begin{tikzpicture}[font=\small, >=stealth]
+  \draw[->] (-0.3,0) -- (6.2,0) node[below] {$x$};
+  \draw[->] (0,-0.3) -- (0,3.55) node[left] {$y$};
+  \draw[thick,domain=0.8:5.25,samples=35] plot (\x,{0.8+0.5*(\x-1.6)+0.115*(\x-1.6)^2})
+    node[right] {$y=f(x)$};
+  \draw[subteal] (0,0) -- (5.45,2.725) node[right] {касательная};
+  \draw[secred] (0.6,0) -- (4.8,3.36) node[right] {секущая};
+  \draw[subteal] (0.54,0) arc[start angle=0,end angle=26.565,radius=0.54]
+    node[above left,inner sep=1pt] {$\alpha$};
+  \draw[secred] (1.3,0) arc[start angle=0,end angle=38.66,radius=0.7]
+    node[above right,inner sep=0pt] {$\beta$};
+  \draw[dashed] (1.6,0) node[below] {$x_0$} -- (1.6,0.8) -- (4.2,0.8);
+  \draw[dashed] (4.2,0) node[below] {$x_0+\Delta x$} -- (4.2,2.8774);
+  \fill (1.6,0.8) circle (1.5pt) node[above left] {$M_0$};
+  \fill (4.2,2.8774) circle (1.5pt) node[above left] {$M_1$};
+\end{tikzpicture}
+\end{center}
+
+\imp Геометрический смысл производной: $f'(x_0)$ равна угловому коэффициенту
+касательной к графику функции в точке с абсциссой $x_0$.
+
+\lead{Уравнение касательной.} В уравнении прямой $y-y_0=k(x-x_0)$ полагаем
+$y_0=f(x_0)$ и $k=f'(x_0)$. Получаем
+\[
+  \boxed{y-f(x_0)=f'(x_0)(x-x_0)}.
+\]
+
+\begin{opr}
+\textbf{Определение.} \emph{Нормалью} к графику в точке $M_0$ называется прямая,
+проходящая через $M_0$ перпендикулярно касательной.
+\end{opr}
+
+При $f'(x_0)\ne 0$ из $k_{\text{кас}}\cdot k_{\text{норм}}=-1$ получаем
+\[
+  \boxed{y-f(x_0)=-\frac{1}{f'(x_0)}(x-x_0)}.
+\]
+При $f'(x_0)=0$ касательная горизонтальна, поэтому нормаль имеет уравнение $x=x_0$.
+
+\subsection{Дифференцируемость и непрерывность}
+
+\begin{teor}{(о непрерывности дифференцируемой функции)}
+Функция $y=f(x)$, дифференцируемая в точке $x_0$, непрерывна в этой точке.
+\end{teor}
+
+\dok По определению производной $\dfrac{\Delta y}{\Delta x}=f'(x_0)+\alpha(\Delta x)$,
+где $\alpha(\Delta x)\to 0$ при $\Delta x\to 0$. Поэтому
+\[
+  \Delta y=f'(x_0)\Delta x+\alpha(\Delta x)\Delta x\longrightarrow 0
+  \quad\Longrightarrow\quad f(x_0+\Delta x)\longrightarrow f(x_0).
+\]
+\qedr
+
+\subsection{Правила дифференцирования}
+
+\begin{teor}{(о производных суммы, произведения и частного)}
+Пусть $u$ и $v$ дифференцируемы в точке $x$. Тогда
+\[
+  (u\pm v)'=u'\pm v', \qquad
+  (uv)'=u'v+uv', \qquad
+  \left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2}\quad (v(x)\ne 0).
+\]
+\end{teor}
+
+\dok Обозначим $u=u(x)$, $v=v(x)$, $\Delta u=u(x+\Delta x)-u(x)$ и
+$\Delta v=v(x+\Delta x)-v(x)$. При $\Delta x\to0$ имеем
+$\dfrac{\Delta u}{\Delta x}\to u'$ и $\dfrac{\Delta v}{\Delta x}\to v'$.
+\begin{align*}
+  \frac{\Delta(u\pm v)}{\Delta x}
+  &=\frac{\Delta u}{\Delta x}\pm\frac{\Delta v}{\Delta x}
+    \longrightarrow u'\pm v',\\
+  \frac{\Delta(uv)}{\Delta x}
+  &=\frac{(u+\Delta u)(v+\Delta v)-uv}{\Delta x}\\
+  &=(v+\Delta v)\frac{\Delta u}{\Delta x}
+    +u\frac{\Delta v}{\Delta x}\longrightarrow vu'+uv'.
+\end{align*}
+Поскольку $v$ непрерывна и $v(x)\ne0$, при малых $\Delta x$ имеем $v+\Delta v\ne0$.
+Поэтому
+\begin{align*}
+  \frac{\Delta(u/v)}{\Delta x}
+  &=\frac{1}{\Delta x}\left(\frac{u+\Delta u}{v+\Delta v}-\frac{u}{v}\right)\\
+  &=\frac{v\,\dfrac{\Delta u}{\Delta x}-u\,\dfrac{\Delta v}{\Delta x}}{v(v+\Delta v)}
+    \longrightarrow \frac{u'v-uv'}{v^2}.
+\end{align*}
+\qedr
+
+\lead{Следствия.} Если $C=\mathrm{const}$, то
+\[
+  (Cu)'=Cu', \qquad
+  \left(\frac{u}{C}\right)'=\frac{u'}{C}\quad(C\ne0),\qquad
+  (uvw)'=u'vw+uv'w+uvw'.
+\]
+
+\subsection{Производная сложной функции}
+
+\begin{teor}{(о производной сложной функции)}
+Пусть $u=\varphi(x)$ дифференцируема в точке $x$, а $y=f(u)$ дифференцируема
+в соответствующей точке $u=\varphi(x)$. Тогда
+\[
+  \boxed{(f(\varphi(x)))'=f'(\varphi(x))\,\varphi'(x)},
+  \qquad y_x'=y_u'\,u_x',\qquad \frac{dy}{dx}=\frac{dy}{du}\frac{du}{dx}.
+\]
+\end{teor}
+
+\zam Если $y=F(f(\varphi(x)))$, то при $v=\varphi(x)$ и $u=f(v)$ получаем
+$y_x'=y_u'\,u_v'\,v_x'$.
+
+\prim $y=\sin(3x-5)$. Положим $u=3x-5$, тогда $y=\sin u$ и
+\[
+  y_x'=y_u'\,u_x'=\cos u\cdot 3=3\cos(3x-5).
+\]
+
+\prim $y=\cos^7(2^x)$. Положим $v=2^x$, $u=\cos v$, $y=u^7$. Тогда
+\[
+  y_x' = 7u^6(-\sin v)\cdot 2^x\ln 2
+  = -7\cos^6(2^x)\sin(2^x)\cdot 2^x\ln 2.
+\]
+
+\Needspace{8\baselineskip}
+\subsection{Производная обратной функции}
+
+\begin{teor}{(о производной обратной функции)}
+Пусть $y=f(x)$ непрерывна и строго монотонна в некоторой окрестности $x_0$,
+а в точке $x_0$ существует конечная производная $f'(x_0)\ne0$.
+Тогда обратная функция $x=f^{-1}(y)$ дифференцируема в точке $y_0=f(x_0)$ и
+\[
+  \boxed{(f^{-1})'(y_0)=\frac{1}{f'(x_0)}}.
+\]
+\end{teor}
+
+\prim Пусть $y=\arcsin x$, $-\dfrac{\pi}{2}<y<\dfrac{\pi}{2}$.
+Тогда $x=\sin y$, причём $\cos y>0$. По формуле производной обратной функции
+\[
+  (\arcsin x)'=\frac{1}{(\sin y)'}=\frac{1}{\cos y}
+  =\frac{1}{\sqrt{1-\sin^2 y}}=\frac{1}{\sqrt{1-x^2}},
+  \qquad -1<x<1,
+\]
+где $(\sin y)'$ берётся по переменной $y$.
+
+\prim Пусть $y=\rarctg x$, $-\dfrac{\pi}{2}<y<\dfrac{\pi}{2}$. Тогда $x=\rtg y$ и
+\[
+  (\rarctg x)'=\frac{1}{\dfrac{d}{dy}\rtg y}
+  =\frac{1}{1/\cos^2 y}=\cos^2 y
+  =\frac{1}{1+\rtg^2y}=\frac{1}{1+x^2}.
+\]
+Из равенств $\arccos x=\dfrac{\pi}{2}-\arcsin x$ и
+$\operatorname{arcctg}x=\dfrac{\pi}{2}-\rarctg x$ получаем
+\[
+  (\arccos x)'=-\frac{1}{\sqrt{1-x^2}}\quad(-1<x<1),\qquad
+  (\operatorname{arcctg}x)'=-\frac{1}{1+x^2}\quad(x\in\R).
+\]
+
+\subsection{Производная степенно-показательной функции}
+
+Пусть $y=u(x)^{v(x)}$, где $u(x)>0$ и обе функции дифференцируемы.
+Прологарифмируем равенство и продифференцируем обе части по $x$:
+\begin{align*}
+  \ln y &= v(x)\ln u(x),\\
+  \frac{y'}{y} &= v'(x)\ln u(x)+v(x)\frac{u'(x)}{u(x)},\\
+  y' &= u(x)^{v(x)}
+       \left(v'(x)\ln u(x)+v(x)\frac{u'(x)}{u(x)}\right).
+\end{align*}
+Этот способ называется \emph{логарифмическим дифференцированием}.
+
+\prim $y=x^x$, $x>0$. Тогда
+\[
+  \ln y=x\ln x
+  \quad\Longrightarrow\quad \frac{y'}{y}=\ln x+x\cdot\frac{1}{x}
+  \quad\Longrightarrow\quad \boxed{y'=x^x(\ln x+1)}.
+\]
+
+\subsection{Производная неявно заданной функции}
+
+Если уравнение $F(x,y)=0$ задаёт функцию $y$ от $x$ в некоторой окрестности,
+говорят, что функция задана \emph{неявно}. Например, $x-y+2^y-1=0$.
+Для нахождения $y'$ дифференцируют по $x$ обе части равенства, считая $y=y(x)$,
+и из полученного уравнения выражают $y'$.
+
+\prim Найти $y'$, если $\sin(x+y)-e^{x-y}=0$.
+\begin{align*}
+  \cos(x+y)(1+y')-e^{x-y}(1-y') &= 0,\\
+  \bigl(\cos(x+y)+e^{x-y}\bigr)y' &= e^{x-y}-\cos(x+y),\\
+  y' &= \frac{e^{x-y}-\cos(x+y)}{\cos(x+y)+e^{x-y}}
+       \quad\text{при ненулевом знаменателе}.
+\end{align*}
+
+\subsection{Производная параметрически заданной функции}
+
+Пусть функция $y=f(x)$ задана параметрическими уравнениями
+\[
+  \begin{cases}
+    x=\varphi(t),\\
+    y=\psi(t),
+  \end{cases}
+  \qquad \alpha\le t\le\beta.
+\]
+Если $\varphi$ непрерывна и строго монотонна, то существует обратная функция
+$t=\varphi^{-1}(x)$, поэтому $y=\psi(\varphi^{-1}(x))$. Если $\varphi$ и $\psi$
+дифференцируемы и $\varphi'(t)\ne0$, то по правилам дифференцирования сложной
+и обратной функций
+\[
+  y_x'=\psi'(t)\frac{dt}{dx}
+  =\frac{\psi'(t)}{\varphi'(t)}
+  \qquad\Longrightarrow\qquad
+  \boxed{y_x'=\frac{y_t'}{x_t'}}.
+\]
+
+\prim Найти производную для эллипса
+$x=a\cos t$, $y=b\sin t$, $0\le t\le 2\pi$ ($a,b>0$).
+На верхней ветви $x=a\cos t$ строго убывает при $0\le t\le\pi$. Поэтому
+\[
+  y_x'=\frac{(b\sin t)'_t}{(a\cos t)'_t}=\frac{b\cos t}{-a\sin t}
+  =-\frac{b}{a}\operatorname{ctg}t,\qquad 0<t<\pi.
+\]
+На нижней ветви та же формула верна при $\pi<t<2\pi$.
+В концах полуэллипсов точки графика существуют, а конечной производной $y_x'$ нет.
+
+\subsection{Дифференциал}
+
+Пусть $y=f(x)$, $x_0\in D(f)$. Придадим аргументу приращение $\Delta x$,
+такое, что $x_0+\Delta x\in D(f)$. Тогда $\Delta y=f(x_0+\Delta x)-f(x_0)$.
+
+\begin{opr}
+\textbf{Определение.} Если приращение функции в точке $x_0$ можно представить в виде
+\[
+  \Delta y=A\Delta x+o(\Delta x),\qquad \Delta x\to0,
+\]
+где $A$~--- число, то функция называется \emph{дифференцируемой} в точке $x_0$,
+а линейная часть $A\Delta x$ называется её \emph{дифференциалом} в этой точке:
+$df(x_0)=dy(x_0)=A\Delta x$.
+\end{opr}
+
+\begin{teor}{(критерий существования дифференциала)}
+Функция $y=f(x)$ имеет дифференциал в точке $x_0$ тогда и только тогда,
+когда в этой точке существует конечная производная $f'(x_0)$.
+\end{teor}
+
+\dok \lead{Необходимость.} Запишем $o(\Delta x)=\alpha(\Delta x)\Delta x$,
+где $\alpha(\Delta x)\to0$. Тогда
+\[
+  \frac{\Delta y}{\Delta x}=A+\alpha(\Delta x)\longrightarrow A,
+  \qquad f'(x_0)=A.
+\]
+\lead{Достаточность.} Пусть существует конечная производная $f'(x_0)$. Тогда
+\[
+  \frac{\Delta y}{\Delta x}=f'(x_0)+\varepsilon(\Delta x),
+  \qquad \varepsilon(\Delta x)\to0.
+\]
+Умножая на $\Delta x$, получаем
+$\Delta y=f'(x_0)\Delta x+\varepsilon(\Delta x)\Delta x=f'(x_0)\Delta x+o(\Delta x)$.
+\qedr
+
+Для функции $y=x$ имеем $dy=dx=(x)'\Delta x=\Delta x$.
+Следовательно, дифференциал независимой переменной равен её приращению.
+\[
+  \boxed{dx=\Delta x,\qquad dy=f'(x)\,dx},\qquad
+  f'(x)=\frac{dy}{dx}\quad(dx\ne0).
+\]
+
+\subsubsection{Геометрический смысл дифференциала}
+
+Проведём касательную к графику $y=f(x)$ в точке $M(x;y)$.
+Пусть при абсциссе $x+\Delta x$ точка графика есть $M_1$,
+точка касательной~--- $T$, а $N=(x+\Delta x;y)$. Из треугольника $MNT$ при
+положительных приращениях получаем
+\[
+  NT=MN\cdot\rtg\alpha=\Delta x\cdot f'(x)=dy.
+\]
+В общем случае $dy$ равно приращению ординаты касательной с учётом знака.
+
+\begin{center}
+\begin{tikzpicture}[font=\small, >=stealth]
+  \draw[->] (-0.3,0) -- (6.2,0) node[below] {$x$};
+  \draw[->] (0,-0.3) -- (0,3.55) node[left] {$y$};
+  \draw[thick,domain=0.8:4.7,samples=35] plot (\x,{0.8+0.5*(\x-1.6)+0.115*(\x-1.6)^2})
+    node[right] {$y=f(x)$};
+  \draw[subteal] (0.25,0.125) -- (5.45,2.725) node[right] {касательная};
+  \draw[dashed] (1.6,0) node[below] {$x$} -- (1.6,0.8) -- (4.2,0.8)
+    node[below right] {$N$};
+  \draw[dashed] (4.2,0) node[below] {$x+\Delta x$} -- (4.2,2.8774);
+  \draw[<->,subteal] (4.5,0.8) -- (4.5,2.1) node[midway,right] {$dy$};
+  \draw[<->,secred] (5.15,0.8) -- (5.15,2.8774) node[midway,right] {$\Delta y$};
+  \fill (1.6,0.8) circle (1.5pt) node[above left] {$M$};
+  \fill (4.2,2.1) circle (1.5pt) node[above left] {$T$};
+  \fill (4.2,2.8774) circle (1.5pt) node[above left] {$M_1$};
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Дифференциал сложной функции}
+
+Пусть $y=f(x)$ и $x=\varphi(t)$ дифференцируемы. Тогда
+\[
+  dy=(f(\varphi(t)))'\,dt
+  =f'(x)\varphi'(t)\,dt=f'(x)\,dx,\qquad dx=\varphi'(t)\,dt.
+\]
+\imp Формула $dy=f'(x)\,dx$ сохраняется и при замене независимой переменной
+$x$ на дифференцируемую функцию $x=\varphi(t)$. Это \emph{инвариантность формы
+первого дифференциала}.
+
+Если $x$ независима, то $dx=\Delta x$. Если $x=\varphi(t)$, то
+$\Delta x=dx+o(\Delta t)$ при $\Delta t\to0$.
+
+\subsubsection{Свойства дифференциала}
+
+Для дифференцируемых функций $u$ и $v$
+\[
+  d(u\pm v)=du\pm dv,\qquad
+  d(uv)=v\,du+u\,dv,\qquad
+  d\left(\frac{u}{v}\right)=\frac{v\,du-u\,dv}{v^2}\quad(v\ne0).
+\]
+\dok Например, $d(uv)=(uv)'\,dx=(u'v+uv')\,dx=v\,du+u\,dv$.
+Остальные формулы следуют из правил для соответствующих производных.\qedr
+
+\subsubsection{Приближённые вычисления}
+
+При малом $\Delta x$ из $\Delta y=dy+o(\Delta x)$ получаем
+\[
+  \Delta y\approx dy=f'(x_0)\Delta x
+  \qquad\Longrightarrow\qquad
+  \boxed{f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x}.
+\]
+
+\prim Приближённо вычислить $\sin46^\circ$. Берём $x_0=\dfrac{\pi}{4}$ и
+$\Delta x=1^\circ=\dfrac{\pi}{180}$ радиан. Тогда
+\[
+  \sin46^\circ \approx \sin\frac{\pi}{4}
+  +\cos\frac{\pi}{4}\cdot\frac{\pi}{180}
+  =\frac{\sqrt2}{2}\left(1+\frac{\pi}{180}\right)\approx 0{,}7194.
+\]
+
+\Needspace{9\baselineskip}
+\subsection{Производные высших порядков}
+
+\begin{opr}
+\textbf{Определение.} Производной второго порядка функции $y=f(x)$ называется
+производная её первой производной, если эта производная существует:
+\[
+  y''=(y')'=f''(x)=\frac{d^2y}{dx^2}.
+\]
+Аналогично для $n\ge2$ полагают
+$y^{(n)}=(y^{(n-1)})'=\dfrac{d^ny}{dx^n}$.
+Если на множестве $X$ существуют производные до $n$-го порядка включительно,
+то функцию называют $n$ раз дифференцируемой на $X$.
+\end{opr}
+
+\prim Найти производную $n$-го порядка функции $y=\ln x$, $x>0$.
+\[
+  y'=\frac{1}{x},\qquad y''=-\frac{1}{x^2},\qquad
+  y'''=\frac{1\cdot2}{x^3},\qquad y^{(4)}=-\frac{1\cdot2\cdot3}{x^4}.
+\]
+При каждом дифференцировании $x^{-n}$ даёт $-nx^{-n-1}$, поэтому по индукции
+\[
+  \boxed{y^{(n)}=(-1)^{n-1}\frac{(n-1)!}{x^n}},\qquad n\ge1.
+\]
+
+\subsubsection{Вторая производная параметрически заданной функции}
+
+Пусть $x=x(t)$, $y=y(t)$ и $x_t'\ne0$. Первую производную $y_x'=y_t'/x_t'$
+дифференцируем по $t$ и умножаем на $t_x'=1/x_t'$:
+\[
+  y_{xx}''=(y_x')_x'=(y_x')_t'\,t_x'
+  =\frac{(y_x')_t'}{x_t'}
+  =\frac{\left(\dfrac{y_t'}{x_t'}\right)'_t}{x_t'}.
+\]
+Таким же способом переходят от $y_x^{(n-1)}$ к производной $y_x^{(n)}$:
+дифференцируют по $t$ и делят на $x_t'$.
+
+\prim Найти $y_{xx}''$ для $x=a\cos t$, $y=b\sin t$. Используем
+$y_x'=-\dfrac{b}{a}\operatorname{ctg}t$ при $\sin t\ne0$.
+\[
+  y_{xx}''=\frac{\left(-\dfrac{b}{a}\operatorname{ctg}t\right)'_t}{(a\cos t)'_t}
+  =\frac{\dfrac{b}{a\sin^2t}}{-a\sin t}
+  =-\frac{b}{a^2\sin^3t}.
+\]
+
+\lead{Физический смысл второй производной.}
+Если $S(t)$~--- координата точки, движущейся по прямой, то $v(t)=S'(t)$~--- её
+скорость, а $a(t)=v'(t)=S''(t)$~--- ускорение в момент $t$.
+
+\subsection{Дифференциалы высших порядков}
+
+\begin{opr}
+\textbf{Определение.} Вторым дифференциалом функции $y=f(x)$ называется
+дифференциал её первого дифференциала: $d^2y=d(dy)$.
+Для независимой переменной $x$ при повторном дифференцировании $dx$ считают
+постоянным, поэтому
+\[
+  d^2y=d(f'(x)\,dx)=d(f'(x))\,dx=f''(x)(dx)^2.
+\]
+В общем случае $d^ny=d(d^{n-1}y)=f^{(n)}(x)(dx)^n$, откуда
+$f^{(n)}(x)=\dfrac{d^ny}{(dx)^n}$ при $dx\ne0$.
+\end{opr}
+
+\begin{hwbox}
+\textbf{Д/з:} как называется и как вычисляется $(uv)^{(n)}$?
+\end{hwbox}
+
+\lead{Решение д/з.} \emph{Формула Лейбница} для производной $n$-го порядка произведения:
+\[
+  \boxed{(uv)^{(n)}
+  =\sum_{k=0}^{n}\binom{n}{k}u^{(k)}v^{(n-k)}},
+  \qquad \binom{n}{k}=\frac{n!}{k!(n-k)!},\quad u^{(0)}=u,\quad v^{(0)}=v.
+\]
+Например, $(uv)''=u''v+2u'v'+uv''$.
+
+\dok При $n=1$ это правило производной произведения. При переходе от $n$ к $n+1$
+каждое слагаемое даёт два, по одному от производной каждого множителя.
+Для $u^{(k)}v^{(n+1-k)}$ при $1\le k\le n$ общий коэффициент равен
+\[
+  \binom{n}{k-1}+\binom{n}{k}=\binom{n+1}{k}.
+\]
+Крайние коэффициенты равны $1$. Следовательно, формула верна и для $n+1$.\qedr
+
+% =====================================================================
+\section{Основные теоремы о дифференцируемых функциях}
+% =====================================================================
+
+\subsection{Теорема Ферма}
+
+\begin{opr}
+\textbf{Определение.} Точка $x_0\in(a;b)$ называется точкой \emph{строгого локального
+максимума} (\emph{минимума}) функции $f$, если существует $\delta>0$ со свойством
+$(x_0-\delta;x_0+\delta)\subset(a;b)$ и
+\[
+  \forall x\in(x_0-\delta;x_0+\delta),\ x\ne x_0:
+  \quad f(x)<f(x_0)\quad\bigl(f(x)>f(x_0)\bigr).
+\]
+Для локального максимума и минимума в общем случае допускают равенство.
+Значение $f(x_0)$ в точке максимума или минимума называется \emph{экстремумом}.
+\end{opr}
+
+\begin{teor}{(Ферма)}
+Пусть функция $f$ определена и непрерывна на $(a;b)$, а $x_0\in(a;b)$~---
+точка локального максимума или минимума. Если в точке $x_0$ существует
+конечная производная, то $f'(x_0)=0$.
+\end{teor}
+
+\dok Пусть $x_0$~--- точка максимума. При $0<|\Delta x|<\delta$ имеем
+$\Delta y=f(x_0+\Delta x)-f(x_0)\le0$. Отсюда
+\begin{align*}
+  \Delta x>0 &\ \Longrightarrow\ \frac{\Delta y}{\Delta x}\le0
+    \ \Longrightarrow\ \lim_{\Delta x\to+0}\frac{\Delta y}{\Delta x}=f'(x_0)\le0,\\
+  \Delta x<0 &\ \Longrightarrow\ \frac{\Delta y}{\Delta x}\ge0
+    \ \Longrightarrow\ \lim_{\Delta x\to-0}\frac{\Delta y}{\Delta x}=f'(x_0)\ge0.
+\end{align*}
+Следовательно, $0\le f'(x_0)\le0$, то есть $f'(x_0)=0$.
+В точке минимума $\Delta y\ge0$, поэтому из правого предела получаем
+$f'(x_0)\ge0$, а из левого $f'(x_0)\le0$. Снова $f'(x_0)=0$.\qedr
+
+\lead{Геометрический смысл.} Касательная в точке экстремума с конечной производной
+параллельна оси $Ox$.
+
+\begin{center}
+\begin{tikzpicture}[font=\small, >=stealth]
+  \draw[->] (-0.3,0) -- (6.6,0) node[below] {$x$};
+  \draw[->] (0,-0.25) -- (0,3.05) node[left] {$y$};
+  \draw[thick,domain=0.7:6.25,samples=60]
+    plot (\x,{1.65+0.12*(\x-3.5)^3-0.81*(\x-3.5)});
+  \draw[subteal] (1.13,2.46) -- (2.9,2.46);
+  \draw[subteal] (4.1,0.84) -- (5.87,0.84);
+  \draw[dashed] (2,0) node[below] {$x_1$} -- (2,2.46);
+  \draw[dashed] (5,0) node[below] {$x_2$} -- (5,0.84);
+  \fill (2,2.46) circle (1.5pt) node[above] {максимум};
+  \fill (5,0.84) circle (1.5pt) node[below right] {минимум};
+  \node[above left] at (6.2,1.8) {$y=f(x)$};
+\end{tikzpicture}
+\end{center}
+
+\Needspace{8\baselineskip}
+\subsection{Теорема Ролля}
+
+\begin{teor}{(Ролля)}
+Пусть функция $f$ непрерывна на $[a;b]$, дифференцируема на $(a;b)$
+и $f(a)=f(b)$. Тогда $\exists c\in(a;b)\colon f'(c)=0$.
+\end{teor}
+
+\dok Если $f$ постоянна, то $f'(c)=0$ в любой точке $c\in(a;b)$.
+Если $f$ непостоянна, то по второй теореме Вейерштрасса она достигает
+на $[a;b]$ наименьшего и наибольшего значений. Хотя бы одно из них отличается
+от $f(a)=f(b)$ и потому достигается во внутренней точке $c$.
+По теореме Ферма $f'(c)=0$.\qedr
+
+\lead{Геометрический смысл.} Если концы графика имеют одинаковую ординату,
+то между ними найдётся хотя бы одна точка с касательной, параллельной оси $Ox$.
+
+\begin{center}
+\begin{tikzpicture}[font=\small, >=stealth]
+  \draw[->] (-0.3,0) -- (6.3,0) node[below] {$x$};
+  \draw[->] (0,-0.25) -- (0,3) node[left] {$y$};
+  \draw[dashed] (0,1.55) node[left] {$f(a)=f(b)$} -- (5.4,1.55);
+  \draw[thick,domain=1:5.4,samples=65] plot (\x,{1.55-0.77*sin(360*(\x-1)/4.4)});
+  \draw[subteal] (1.45,0.78) -- (2.75,0.78);
+  \draw[subteal] (3.65,2.32) -- (4.95,2.32);
+  \draw[dashed] (1,0) node[below] {$a$} -- (1,1.55);
+  \draw[dashed] (2.1,0) node[below] {$c_1$} -- (2.1,0.78);
+  \draw[dashed] (4.3,0) node[below] {$c_2$} -- (4.3,2.32);
+  \draw[dashed] (5.4,0) node[below] {$b$} -- (5.4,1.55);
+  \foreach \p in {(1,1.55),(2.1,0.78),(4.3,2.32),(5.4,1.55)} \fill \p circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Теорема Коши}
+
+\begin{teor}{(Коши)}
+Пусть $f$ и $g$ непрерывны на $[a;b]$, дифференцируемы на $(a;b)$ и
+$g'(x)\ne0$ для всех $x\in(a;b)$. Тогда
+\[
+  \exists c\in(a;b)\colon\quad
+  \boxed{\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}}.
+\]
+\end{teor}
+
+\dok Если бы $g(a)=g(b)$, то по теореме Ролля в некоторой внутренней точке
+производная $g'$ обращалась бы в нуль. Поэтому $g(a)\ne g(b)$.
+Обозначим $K=\dfrac{f(b)-f(a)}{g(b)-g(a)}$ и введём функцию
+\[
+  F(x)=f(x)-f(a)-K\bigl(g(x)-g(a)\bigr).
+\]
+Она непрерывна на $[a;b]$, дифференцируема на $(a;b)$, причём
+$F(a)=F(b)=0$. По теореме Ролля $\exists c\in(a;b)\colon F'(c)=0$. Тогда
+\[
+  F'(c)=f'(c)-Kg'(c)=0
+  \quad\Longrightarrow\quad
+  \frac{f'(c)}{g'(c)}=K=\frac{f(b)-f(a)}{g(b)-g(a)}.
+\]
+\qedr
+
+\subsection{Теорема Лагранжа}
+
+\begin{teor}{(Лагранжа)}
+Если $f$ непрерывна на $[a;b]$ и дифференцируема на $(a;b)$, то
+\[
+  \exists c\in(a;b)\colon\quad\boxed{\frac{f(b)-f(a)}{b-a}=f'(c)}.
+\]
+\end{teor}
+
+\dok Возьмём в теореме Коши $g(x)=x$. Тогда $g'(x)=1\ne0$ и $g(b)-g(a)=b-a$.
+Следовательно, для некоторого $c\in(a;b)$
+$\dfrac{f(b)-f(a)}{b-a}=\dfrac{f'(c)}{1}=f'(c)$.\qedr
+
+\lead{Геометрический смысл.} Отношение $\dfrac{f(b)-f(a)}{b-a}$ равно угловому
+коэффициенту секущей $M_1M_2$, где $M_1=(a;f(a))$ и $M_2=(b;f(b))$.
+В некоторой точке с абсциссой $c$ касательная параллельна этой секущей.
+
+\begin{center}
+\begin{tikzpicture}[font=\small, >=stealth]
+  \draw[->] (-0.3,0) -- (6.3,0) node[below] {$x$};
+  \draw[->] (0,-0.25) -- (0,3.7) node[left] {$y$};
+  \draw[thick,domain=1:5,samples=35] plot (\x,{0.85+0.22*(\x-1)+0.09*(\x-1)^2});
+  \draw[secred] (0.65,0.647) -- (5.35,3.373) node[right] {секущая};
+  \draw[subteal] (0.65,0.287) -- (5.35,3.013) node[right] {касательная};
+  \draw[dashed] (1,0) node[below] {$a$} -- (1,0.85);
+  \draw[dashed] (3,0) node[below] {$c$} -- (3,1.65);
+  \draw[dashed] (5,0) node[below] {$b$} -- (5,3.17);
+  \fill (1,0.85) circle (1.5pt) node[above left] {$M_1$};
+  \fill (3,1.65) circle (1.5pt);
+  \fill (5,3.17) circle (1.5pt) node[above left] {$M_2$};
+\end{tikzpicture}
+\end{center}
+
+\begin{svoi}{Следствие 1}
+Если $f'(x)=0$ в каждой точке интервала, то $f$ постоянна на нём.
+\end{svoi}
+
+\dok Возьмём любые точки $x_1<x_2$ этого интервала. По теореме Лагранжа
+$f(x_2)-f(x_1)=f'(c)(x_2-x_1)=0$ для некоторого $c\in(x_1;x_2)$.
+Таким образом, $f(x_1)=f(x_2)$.\qedr
+
+\begin{svoi}{Следствие 2}
+Если $f'(x)=g'(x)$ в каждой точке интервала, то $f(x)=g(x)+C$ на этом интервале,
+где $C=\mathrm{const}$.
+\end{svoi}
+
+\dok Положим $h(x)=f(x)-g(x)$. Тогда $h'(x)=f'(x)-g'(x)=0$, поэтому
+по следствию~1 функция $h$ постоянна.\qedr
+
+\lead{Формула конечных приращений (формула Лагранжа).}
+Приращение функции на отрезке равно приращению аргумента, умноженному
+на значение производной в некоторой внутренней точке этого отрезка.
+Пусть $x=x_0+\Delta x$. Запишем $c$ в виде $x_0+\theta\Delta x$. Тогда
+\[
+  \boxed{f(x_0+\Delta x)=f(x_0)+f'(x_0+\theta\Delta x)\,\Delta x},
+  \qquad 0<\theta<1.
+\]
+
+\subsection{Правило Лопиталя}
+
+\subsubsection{Неопределённость вида \texorpdfstring{$0/0$}{0/0}}
+
+\begin{teor}{1 (правило Лопиталя для $0/0$)}
+Пусть $f$ и $g$ дифференцируемы в проколотой окрестности $a$,
+$\lim\limits_{x\to a} f(x)=\lim\limits_{x\to a} g(x)=0$ и $g'(x)\ne0$
+в этой окрестности. Если существует конечный или бесконечный предел
+$\lim\limits_{x\to a} f'(x)/g'(x)$, то
+\[
+  \boxed{\lim_{x\to a}\frac{f(x)}{g(x)}
+    =\lim_{x\to a}\frac{f'(x)}{g'(x)}}.
+\]
+\end{teor}
+
+\dok Доопределим $f(a)=g(a)=0$ по непрерывности. Возьмём произвольную
+последовательность $x_n\to a$, $x_n\ne a$, лежащую в указанной окрестности.
+По теореме Коши на отрезке с концами $a$ и $x_n$ найдётся внутренняя точка $c_n$,
+для которой
+\[
+  \frac{f(x_n)}{g(x_n)}
+  =\frac{f(x_n)-f(a)}{g(x_n)-g(a)}
+  =\frac{f'(c_n)}{g'(c_n)}.
+\]
+Так как $|c_n-a|\le |x_n-a|\to0$, то $c_n\to a$. Отсюда
+$\lim\limits_{n\to\infty}\dfrac{f(x_n)}{g(x_n)}
+=\lim\limits_{x\to a}\dfrac{f'(x)}{g'(x)}$.
+Последовательность была произвольной, значит, по определению Гейне получаем
+требуемое равенство.\qedr
+
+\Needspace{9\baselineskip}
+\subsubsection{Неопределённость вида \texorpdfstring{$\infty/\infty$}{∞/∞}}
+
+\begin{teor}{2 (правило Лопиталя для $\infty/\infty$)}
+Пусть $f$ и $g$ дифференцируемы в проколотой окрестности $a$, а $f(x)$ и $g(x)$
+стремятся к бесконечности (каждая со своим знаком) при $x\to a$.
+Пусть $g'(x)\ne0$ в этой окрестности. Если существует конечный или
+бесконечный предел $\lim\limits_{x\to a} f'(x)/g'(x)$, то
+\[
+  \boxed{\lim_{x\to a}\frac{f(x)}{g(x)}
+    =\lim_{x\to a}\frac{f'(x)}{g'(x)}}.
+\]
+\end{teor}
+
+\dok Обозначим через $L$ предел $f'(x)/g'(x)$. Рассмотрим предел справа от $a$.
+Зафиксируем $b>a$ достаточно близко к $a$. Для $a<x<b$ по теореме Коши
+найдётся $c$ между $x$ и $b$, для которого
+\[
+  \frac{f(x)}{g(x)}
+  =\frac{f(x)-f(b)}{g(x)-g(b)}\left(1-\frac{g(b)}{g(x)}\right)
+     +\frac{f(b)}{g(x)}
+  =\frac{f'(c)}{g'(c)}\left(1-\frac{g(b)}{g(x)}\right)+\frac{f(b)}{g(x)}.
+\]
+При $x\to a+0$ множитель в скобках стремится к $1$, а последнее слагаемое~--- к $0$.
+Если $L$ конечен, для любого $\varepsilon>0$ точку $b$ можно выбрать так,
+чтобы $\bigl|f'(c)/g'(c)-L\bigr|<\varepsilon$ для всех $a<c<b$.
+Из равенства тогда следует, что
+$\limsup\limits_{x\to a+0}\bigl|f(x)/g(x)-L\bigr|\le\varepsilon$.
+Если $L=+\infty$ (или $-\infty$), то выбором $b$ добиваемся, чтобы $f'(c)/g'(c)$
+превышало любую заданную положительную границу (или было меньше любой заданной
+отрицательной границы). Поскольку множитель стремится к $1$, получаем
+соответствующий бесконечный предел $f(x)/g(x)$. Предел слева доказывается так же.\qedr
+
+\zam Правило верно и для односторонних пределов, а также при $x\to+\infty$ и
+$x\to-\infty$. Для перехода к бесконечному аргументу можно положить $x=1/t$:
+общий множитель $-1/t^2$ в производных числителя и знаменателя сокращается.
+Правило можно применять несколько раз, если после каждого шага снова
+возникает нужная неопределённость и соблюдаются условия теоремы.
+
+\prim Вычислить $\displaystyle\lim_{x\to0}\dfrac{3\sin2x-6x}{x^3}$.
+Трижды возникает неопределённость $0/0$, поэтому дифференцируем числитель
+и знаменатель отдельно:
+\begin{align*}
+  \lim_{x\to0}\frac{3\sin2x-6x}{x^3}
+  &=\lim_{x\to0}\frac{6\cos2x-6}{3x^2}
+   =\lim_{x\to0}\frac{-12\sin2x}{6x}\\
+  &=\lim_{x\to0}\frac{-24\cos2x}{6}=-4.
+\end{align*}
+
+\prim Вычислить $\displaystyle\lim_{x\to+\infty}\dfrac{\lg x}{\ln x}$.
+Неопределённость имеет вид $\infty/\infty$, причём
+\[
+  \lim_{x\to+\infty}\frac{\lg x}{\ln x}
+  =\lim_{x\to+\infty}\frac{1/(x\ln 10)}{1/x}
+  =\frac{1}{\ln 10}.
+\]
+
+\prim Вычислить $\displaystyle\lim_{x\to+\infty}\dfrac{x+\sin x}{x}$.
+Отношение производных $1+\cos x$ предела не имеет
+(например, при $x=2\pi n$ оно равно $2$, а при $x=(2n+1)\pi$ равно $0$).
+Поэтому применим оценку:
+\[
+  \left|\frac{\sin x}{x}\right|\le\frac{1}{x}\longrightarrow0
+  \quad\Longrightarrow\quad
+  \lim_{x\to+\infty}\frac{x+\sin x}{x}
+  =\lim_{x\to+\infty}\left(1+\frac{\sin x}{x}\right)=1.
+\]
 
 \end{document}

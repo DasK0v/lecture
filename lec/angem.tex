@@ -20,6 +20,7 @@
 \usepackage[most]{tcolorbox}
 \usepackage{enumitem}
 \usepackage{titlesec}
+
 \usepackage{array}
 \usepackage[unicode,hidelinks]{hyperref}
 
@@ -2254,23 +2255,26 @@ S_\square=|[\vec b,\vec c]|,\qquad S_\square\cdot h=V_{\text{призмы}},
 \section{Плоскость и прямая в пространстве}
 % =====================================================================
 \subsection{Уравнение плоскости}
-\begin{opr}
-\textbf{Определение.} \emph{Уравнение плоскости}~--- это уравнение для координат произвольной точки
-плоскости.
-\end{opr}
-Чтобы его составить, введём \emph{характеристическое свойство} плоскости (ХС).
 
-\begin{enumerate}[label=\cn{\arabic*}]
-\item \begin{minipage}[t]{0.5\linewidth}
-Пусть $P(x,y,z)\in\Pi$; \ $M_0(x_0,y_0,z_0)\in\Pi$; \\
-$\vec a=(a_1,a_2,a_3)\parallel\Pi$, \ $\vec b=(b_1,b_2,b_3)\parallel\Pi$, \ $\vec a\nparallel\vec b$.
+--- это уравнение для координат произвольной точки плоскости, чтобы его составить введем характеристическое свойство плоскости (ХС).
 
-Пусть $\Pi$ определяется одной из своих точек $M_0$ и парой неколлинеарных векторов $\vec a$ и $\vec b$.
+$P(x,y,z)\in\Pi$:
 
-\textbf{ХС:} $P\in\Pi\iff$ векторы $\overrightarrow{M_0P}$, $\vec a$, $\vec b$ компланарны.
-\end{minipage}\hfill
-\begin{minipage}[t]{0.44\linewidth}
-\centering
+$M_0(x_0,y_0,z_0)\in\Pi$,
+
+$\vec a=(a_1,a_2,a_3)\parallel\Pi$,
+
+$\vec b=(b_1,b_2,b_3)\parallel\Pi$.
+
+$\vec a\nparallel\vec b$.
+
+Пусть $\Pi$ определена одной из своих точек $M_0$ и парой направлений $\vec a$ и $\vec b$.
+
+Если векторы $\overrightarrow{M_0P},\vec a,\vec b$ компланарны.
+
+
+
+\begin{center}
 \begin{tikzpicture}[>=Stealth,scale=0.85,baseline=(top.north)]
  \coordinate (top) at (0,1.8);
  \draw (0,0)--(3.6,0)--(4.6,1.6)--(1,1.6)--cycle; \node[below left] at (0,0) {$\Pi$};
@@ -2280,28 +2284,31 @@ $\vec a=(a_1,a_2,a_3)\parallel\Pi$, \ $\vec b=(b_1,b_2,b_3)\parallel\Pi$, \ $\ve
  \draw[->,thick] (M)--(2.0,0.25) node[below] {\small$\vec a$};
  \draw[->,thick,blue] (M)--(3.2,0.8) node[right] {\small$P$};
 \end{tikzpicture}
-\end{minipage}
+\end{center}
 
-По формуле для смешанного произведения и по ХС получим \emph{уравнение плоскости по точке и двум
-неколлинеарным векторам}:
+По формуле для смешанного произведения и по ХС получим:
+
+\lead{Уравнение плоскости по точке и двум неколлинеарным векторам.}
 \[
-\boxed{\ \begin{vmatrix}x-x_0&y-y_0&z-z_0\\a_1&a_2&a_3\\b_1&b_2&b_3\end{vmatrix}=0\ }\tag{1}
+\boxed{\begin{vmatrix}x-x_0&y-y_0&z-z_0\\a_1&a_2&a_3\\b_1&b_2&b_3\end{vmatrix}=0}\quad(1)
 \]
-Допустим, $M_1(x_1,y_1,z_1)$, $M_2(x_2,y_2,z_2)$, $M_3(x_3,y_3,z_3)\in\Pi$. Тогда из (1)
-($\vec a=\overrightarrow{M_1M_2}$, $\vec b=\overrightarrow{M_1M_3}$) получим \emph{уравнение плоскости по трём точкам}:
+Допустим $\Pi$: $M_1(x_1,y_1,z_1)\in\Pi$,
+
+$M_2(x_2,y_2,z_2)\in\Pi$,
+
+$M_3(x_3,y_3,z_3)\in\Pi$.
+
+Тогда из (1) получим уравнение плоскости по трем точкам
+$(\vec a=\overrightarrow{M_1M_2},\vec b=\overrightarrow{M_1M_3})$.
 \[
-\boxed{\ \begin{vmatrix}x-x_1&y-y_1&z-z_1\\x_2-x_1&y_2-y_1&z_2-z_1\\x_3-x_1&y_3-y_1&z_3-z_1\end{vmatrix}=0\ }\tag{2}
+\boxed{\begin{vmatrix}x-x_1&y-y_1&z-z_1\\x_2-x_1&y_2-y_1&z_2-z_1\\x_3-x_1&y_3-y_1&z_3-z_1\end{vmatrix}=0}\ (2)
 \]
 
-\item \begin{minipage}[t]{0.5\linewidth}
-Выберем другой принцип конструирования плоскости: $\vec n$~--- \emph{нормаль}.
+2) Выберем другой принцип конструирования плоскости.
 
-\textbf{ХС:} $P\in\Pi$: $M_0\in\Pi$ и $\vec n\perp\Pi$ $\iff(\vec n,\overrightarrow{M_0P})=0$.
 
-$\vec n=(a,b,c)$, по ХС получим уравнение плоскости по точке и нормали:
-\end{minipage}\hfill
-\begin{minipage}[t]{0.44\linewidth}
-\centering
+
+\begin{center}
 \begin{tikzpicture}[>=Stealth,scale=0.85,baseline=(top.north)]
  \coordinate (top) at (0,2.2);
  \draw (0,0)--(3.6,0)--(4.6,1.4)--(1,1.4)--cycle; \node[below left] at (0,0) {$\Pi$};
@@ -2311,52 +2318,60 @@ $\vec n=(a,b,c)$, по ХС получим уравнение плоскости
  \draw (1.5,0.85)--(1.7,0.85)--(1.7,0.6);
  \draw[->,thick] (M)--(3.4,1.1) node[right] {\small$P(x,y,z)$};
 \end{tikzpicture}
-\end{minipage}
-\[
-\boxed{\ a(x-x_0)+b(y-y_0)+c(z-z_0)=0\ }\tag{3}
-\]
-\[
-ax+by+cz+\underbrace{(-ax_0-by_0-cz_0)}_{\substack{\text{обозначим }d\text{; зависит от координат}\\\text{выбранной точки на плоскости}}}=0
-\]
-$\Rightarrow$ \emph{общее уравнение плоскости}:
-\[
-\boxed{\ ax+by+cz+d=0\ }\tag{4}
-\]
-\end{enumerate}
+\end{center}
 
-\textbf{Вывод:} линейное уравнение с 3 неизвестными (4) определяет плоскость в пространстве координат;
-коэффициенты при неизвестных определяют нормаль плоскости $\vec n=(a,b,c)$.
+ХС т. $P\in\Pi$: $M_0\in\Pi$ и $\vec n\perp\Pi$.
 
-\zam В $n$-мерном пространстве аналогично (4) получим уравнение \emph{гиперплоскости}:
+Если $(\vec n,\overrightarrow{M_0P})=0$.
+
+$\vec n=(a,b,c)\overset{\text{ХС}}\Longrightarrow$ получим уравнение плоскости по т. и нормали
 \[
-\underbrace{\sum_{s=1}^n a_sx_s}_{(\vec a,\vec x)}+d=0,
+\boxed{\begin{aligned}
+a(x-x_0)+b(y-y_0)\\+c(z-z_0)=0
+\end{aligned}}\quad(3).
 \]
-где $\vec x$~--- произвольный вектор координат точки в плоскости.
+$ax+by+cz+(-ax_0-by_0-cz_0)=0$.
 
-\lead{Частные случаи общего уравнения плоскости.}
-\begin{enumerate}[label=\arabic*)]
-\item $a=0\overset{(4)}{\Rightarrow}by+cz+d=0\Rightarrow\vec n=(0,b,c)\perp\vec i=(1,0,0)\Rightarrow\Pi\parallel\vec i\Rightarrow\Pi\parallel Ox$;
-\end{enumerate}
-аналогично получим:
-\begin{enumerate}[label=\arabic*),start=2]
-\item $b=0\Rightarrow\Pi\parallel Oy$;
-\item $c=0\Rightarrow\Pi\parallel Oz$;
-\item $a\ne0$, $b\ne0$, $c\ne0$ $\Rightarrow$ $\Pi$ пересекает все оси координат;
-\item $d=0\Rightarrow\Pi$ проходит через $O(0,0,0)$, как можно легко убедиться подстановкой в (4);
-\item $a\ne0$, $b\ne0$, $c\ne0$, $d\ne0$ $\Rightarrow$ разделим (4) на $(-d)$:
+Обозначим $d$; зависит от координат выбранной точки на плоскости.
+
+$\Rightarrow$ Общее уравнение плоскости
 \[
-\boxed{\ \frac{x}{\underbrace{-d/a}_{\alpha}}+\frac{y}{\underbrace{-d/b}_{\beta}}+\frac{z}{\underbrace{-d/c}_{\gamma}}=1\ }\tag{5}
+\boxed{ax+by+cz+d=0}\quad(4).
 \]
-\end{enumerate}
+\lead{Вывод:} линейное уравнение с 3 неизвестными (4) определяет плоскость в пространстве, коэффициенты при неизвестных определяют нормаль плоскости $\vec n=(a,b,c)$.
 
-\begin{minipage}[c]{0.58\linewidth}
-Получим \emph{уравнение плоскости в отрезках}, т.\,к. (5) пересекает оси в точках $(\alpha,0,0)$, $(0,\beta,0)$,
-$(0,0,\gamma)$.
+\lead{Замечание:} в $n$-мерном пространстве аналогично (4) получим уравнение гиперплоскости
+\[
+\underbrace{\sum_{s=1}^n a_s x_s}_{(\vec a,\vec x)}+d=0.
+\]
+$\vec x$ --- произвольный вектор координат точки в плоскости.
 
-$\Downarrow$
-\end{minipage}\hfill
-\begin{minipage}[c]{0.38\linewidth}
-\centering
+\subsubsection{Частные случаи общего уравнения плоскости}
+
+1) $a=0\overset{(4)}\Rightarrow by+cz+d=0\Rightarrow \vec n=(0,b,c)\perp\vec i=(1,0,0)\Rightarrow\Pi\parallel\vec i\Rightarrow\Pi\parallel Ox$.
+
+Аналогично получим
+
+2) $b=0\Rightarrow\Pi\parallel Oy$.
+
+3) $c=0\Rightarrow\Pi\parallel Oz$.
+
+4) $a\ne0,b\ne0,c\ne0\Rightarrow\Pi$ пересекает все оси координат.
+
+5) $d=0\Rightarrow\Pi$ проходит через $O(0,0,0)$, так как эта точка удовлетворяет (4).
+
+6) $a\ne0,b\ne0,c\ne0,d\ne0\Rightarrow$
+\[
+(4):(-d)\Rightarrow
+\boxed{\frac{x}{-d/a}+\frac{y}{-d/b}+\frac{z}{-d/c}=1}\ (5).
+\]
+$\alpha=-d/a$, $\beta=-d/b$, $\gamma=-d/c$.
+
+Получили уравнение плоскости в отрезках, то есть (5) пересекает оси в точках $(\alpha,0,0)$, $(0,\beta,0)$, $(0,0,\gamma)$.
+
+Объем пирамиды, отсеченной координатными плоскостями и плоскостью (5): $V=\tfrac16|\alpha\beta\gamma|$.\footnote{В рукописи стоит множитель $1/3$. Площадь треугольного основания равна $|\alpha\beta|/2$.}
+
+\begin{center}
 \begin{tikzpicture}[>=Stealth,scale=0.9]
  \coordinate (O) at (0,0); \coordinate (A) at (-1.0,-1.1); \coordinate (B) at (1.8,0); \coordinate (C) at (0,1.8);
  \draw[->] (O)--(-1.5,-1.65) node[below left] {$x$};
@@ -2367,17 +2382,12 @@ $\Downarrow$
  \node[left] at (A) {$\alpha$}; \node[below] at (B) {$\beta$}; \node[right] at (C) {$\gamma$};
  \node at (0.4,0.3) {\small$\Pi$};
 \end{tikzpicture}
-\end{minipage}
-
-Объём пирамиды, ограниченной координатными плоскостями и плоскостью (5):
-\[
-V=\frac16|\alpha\beta\gamma|.
-\]
+\end{center}
 
 \subsection{Угол между плоскостями}
-\begin{opr}
-\textbf{Определение.} \emph{Угол между плоскостями}~--- это угол между их нормалями.
-\end{opr}
+
+\begin{opr}Угол между плоскостями --- это острый или прямой угол между их нормалями.\end{opr}
+
 \begin{center}
 \begin{tikzpicture}[>=Stealth,scale=0.9]
  \draw (0,0)--(4,0)--(5,1.2)--(1,1.2)--cycle; \node at (0.7,0.3) {$\Pi_1$};
@@ -2388,37 +2398,55 @@ V=\frac16|\alpha\beta\gamma|.
  \draw[->,thick,blue] (Q)--++(1.2,-0.36) node[right] {\small$\vec n_2$};
 \end{tikzpicture}
 \end{center}
-\zam У смежных углов косинусы противоположны:
-\(\cos(180^\circ-\varphi)=-\cos\varphi\), поэтому если $(\vec n_1,\vec n_2)<0$, то $\widehat{(\vec n_1,\vec n_2)}$ тупой
-$\Rightarrow$ выберем другую из нормалей ($\vec n_2\to-\vec n_2$) или выберем смежный угол.
+
+
+
+\lead{Замечание.} У смежных углов косинусы противоположны.
+
+$\cos(180^\circ-\varphi)=-\cos\varphi\Rightarrow(\vec n_1,\vec n_2)<0\Rightarrow$
+
+$\Rightarrow(\widehat{\vec n_1,\vec n_2})$ тупой $\Rightarrow$ выбираем одну из нормалей $\vec n_1\to-\vec n_1$ или выберем смежный угол.
 
 \subsection{Уравнение прямой в пространстве}
-\begin{opr}
-\textbf{Определение.} \emph{Уравнения прямой}~--- это уравнения для координат любой точки прямой.
-\end{opr}
-\begin{enumerate}[label=\cn{\arabic*}]
-\item \lead{Универсальный принцип составления уравнения кривой:} кривая~--- это пересечение двух
-поверхностей $\Rightarrow$ прямая~--- это пересечение двух плоскостей.
 
-\begin{minipage}[c]{0.56\linewidth}
-Получим \emph{общее уравнение прямой в пространстве}:
+Это уравнение для координат любой точки прямой.
+
+1) Универсальный принцип составления уравнений кривых:
+
+Кривая --- это пересечение двух поверхностей
+
+$\Downarrow$
+
+прямая --- это пересечение двух плоскостей
+
+$\Downarrow$
+
+Получим общее уравнение прямой в пространстве:
 \[
-\boxed{\ \begin{cases}a_1x+b_1y+c_1z+d_1=0\quad(\Pi_1),\\a_2x+b_2y+c_2z+d_2=0\quad(\Pi_2),\end{cases}\ }\tag{1}
+\boxed{\begin{cases}a_1x+b_1y+c_1z+d_1=0\\a_2x+b_2y+c_2z+d_2=0.\end{cases}}\ (1)
 \]
-$(a_1,b_1,c_1)\nparallel(a_2,b_2,c_2)$~--- нормали плоскостей.
-\end{minipage}\hfill
-\begin{minipage}[c]{0.4\linewidth}
-\centering
+$\Pi_1$, $\Pi_2$.
+
+$(a_1,b_1,c_1)\nparallel(a_2,b_2,c_2)$ --- нормали плоскостей.
+
+
+
+\begin{center}
 \begin{tikzpicture}[scale=0.85]
  \draw (0,0)--(3.6,0)--(4.4,1.2)--(0.8,1.2)--cycle; \node at (4.6,0.8) {\small$\Pi_2$};
  \draw (0.4,0.6)--(1.6,2.2)--(3.8,1.6); \node at (1.4,2.4) {\small$\Pi_1$};
  \draw[thick] (-0.3,0.15)--(4.6,0.8) node[right] {$l$};
 \end{tikzpicture}
-\end{minipage}
+\end{center}
 
-\item \textbf{ХС.} Пусть прямая $l$: $M_0(x_0,y_0,z_0)\in l$, \
-$\underbrace{\vec q=(q_1,q_2,q_3)}_{\text{направляющий вектор }l}\parallel l$. Тогда
-$P\in l\iff\overrightarrow{M_0P}\parallel\vec q$.
+ХС.
+
+Пусть прямая $l$: $M_0(x_0,y_0,z_0)\in l$,
+
+$\vec q=(q_1,q_2,q_3)\parallel l$ --- направляющий вектор $l$.
+
+Тогда $P\in l\Leftrightarrow\overrightarrow{M_0P}\parallel\vec q$.
+
 \begin{center}
 \begin{tikzpicture}[>=Stealth]
  \draw (0,0)--(4.5,1.2) node[right] {$l$};
@@ -2428,38 +2456,49 @@ $P\in l\iff\overrightarrow{M_0P}\parallel\vec q$.
  \draw[->,thick,blue] (1.2,-0.6)--(2.2,-0.33) node[right] {\small$\vec q\parallel l$};
 \end{tikzpicture}
 \end{center}
-ХС $\Rightarrow$ \emph{канонические уравнения прямой} (векторы $\parallel$, если их координаты пропорциональны):
-\[
-\boxed{\ \frac{x-x_0}{q_1}=\frac{y-y_0}{q_2}=\frac{z-z_0}{q_3}\ }\tag{2}
-\]
-ХС $\Rightarrow$ \emph{параметрические уравнения прямой} (векторы $\parallel$, если один получается из другого
-умножением на ненулевое число $t$):
-\[
-\overrightarrow{M_0P}=t\vec q,\qquad t\in\mathbb R\text{~--- параметр}\ \Rightarrow\ \text{в координатной форме:}\quad
-\boxed{\ \begin{cases}x=x_0+q_1t,\\y=y_0+q_2t,\\z=z_0+q_3t.\end{cases}\ }\tag{3}
-\]
-\end{enumerate}
 
-Если прямая $l$ проходит через две точки $M_1(x_1,y_1,z_1)$, $M_2(x_2,y_2,z_2)$, то из (2)
-($\vec q=\overrightarrow{M_1M_2}$) $\Rightarrow$ \emph{уравнение прямой по двум точкам}:
-\[
-\boxed{\ \frac{x-x_1}{x_2-x_1}=\frac{y-y_1}{y_2-y_1}=\frac{z-z_1}{z_2-z_1}\ }\tag{4}
-\]
-Из (3) $\Rightarrow$ параметрические уравнения прямой по 2 точкам:
-\[
-\begin{cases}x=x_1+(x_2-x_1)t,\\y=y_1+(y_2-y_1)t,\\z=z_1+(z_2-z_1)t.\end{cases}\tag{5}
-\]
-\zam Если в (5) $t\in[0,1]$, то получим параметрические уравнения \emph{отрезка} $M_1M_2$, так как в (5)
-\[
-\begin{cases}x=(1-t)x_1+tx_2,\\y=(1-t)y_1+ty_2,\\z=(1-t)z_1+tz_2\end{cases}
-\]
-~--- взвешенные средние координат концов отрезка.
+ХС $\Rightarrow$ канонические уравнения прямой
 
-\subsection{Угол между прямыми. Угол между прямой и плоскостью}
-\begin{opr}
-\textbf{Определение.} \emph{Угол между прямыми}~--- это угол между их направляющими векторами:
-$\varphi=\widehat{(\vec q_1,\vec q_2)}$.
-\end{opr}
+(векторы $\parallel$, если их координаты пропорциональны)
+\[
+\boxed{\frac{x-x_0}{q_1}=\frac{y-y_0}{q_2}=\frac{z-z_0}{q_3}}\quad(2).
+\]
+ХС $\Rightarrow$ параметрические уравнения прямой
+
+(векторы $\parallel$, если один получен из другого умножением на некоторое число $t$).
+
+$\overrightarrow{M_0P}=t\vec q$, $t\in\mathbb R$ --- параметр.
+
+$\Updownarrow$ в координатной форме
+\[
+\boxed{\begin{cases}x=x_0+q_1t\\y=y_0+q_2t\\z=z_0+q_3t.\end{cases}}\quad(3)
+\]
+
+Если прямая $l$ проходит через две точки $M_1(x_1,y_1,z_1)$, $M_2(x_2,y_2,z_2)$, то $(2)\Rightarrow$ уравнение прямой по двум точкам
+$(\vec q=\overrightarrow{M_1M_2})\Rightarrow$
+\[
+\boxed{\frac{x-x_1}{x_2-x_1}=\frac{y-y_1}{y_2-y_1}=\frac{z-z_1}{z_2-z_1}}\ (4).
+\]
+$(3)\Rightarrow$ параметрическое уравнение прямой по 2 точкам:
+\[
+\begin{aligned}
+x&=x_1+(x_2-x_1)t,\\
+y&=y_1+(y_2-y_1)t,\\
+z&=z_1+(z_2-z_1)t.
+\end{aligned}\quad(5)
+\]
+\lead{Замечание:} если в (5) $t\in[0,1]$, то получим параметрические уравнения отрезка $M_1M_2$.
+
+Покажем, как: в (5)
+\[
+\begin{cases}x=(1-t)x_1+tx_2\\y=(1-t)y_1+ty_2\\z=(1-t)z_1+tz_2.\end{cases}
+\]
+Взвешенные средние координат концов отрезка.
+
+\subsection{Угол между прямыми}
+Угол между прямыми --- это угол между их направляющими векторами.
+$\varphi=(\widehat{\vec q_1,\vec q_2})$.
+
 \begin{center}
 \begin{tikzpicture}[>=Stealth]
  \draw (-0.5,0)--(4,0) node[right] {$l_1$};
@@ -2471,10 +2510,14 @@ $\varphi=\widehat{(\vec q_1,\vec q_2)}$.
 \end{tikzpicture}
 \end{center}
 
-\begin{opr}
-\textbf{Определение.} \emph{Угол между прямой и плоскостью}~--- это угол между прямой и её проекцией
-на эту плоскость.
-\end{opr}
+
+
+\subsection{Угол между прямой и плоскостью}
+
+--- это угол прямой и ее проекцией в эту плоскость.
+
+
+
 \begin{center}
 \begin{tikzpicture}[>=Stealth,scale=0.95]
  \draw (0,0)--(4,0)--(4.8,1.6)--(0.8,1.6)--cycle; \node[below left] at (0,0) {$\Pi$};
@@ -2488,8 +2531,11 @@ $\varphi=\widehat{(\vec q_1,\vec q_2)}$.
  \draw (1.8,1.3) arc (90:45:0.5); \node at (2.15,1.55) {\scriptsize$90^\circ-\varphi$};
 \end{tikzpicture}
 \end{center}
+
+Проекция $l$ в $\Pi$.
 \[
-\underbrace{\cos(90^\circ-\varphi)}_{\sin\varphi}=\frac{(\vec n,\vec q)}{|\vec n|\cdot|\vec q|}.
+\underbrace{\cos(90^\circ-\varphi)}_{\sin\varphi}
+=\frac{|(\vec n,\vec l)|}{|\vec n|\cdot|\vec l|}.
 \]
 
 \subsection{Уравнение прямой на плоскости}
@@ -2747,5 +2793,983 @@ $\begin{cases}x=1+t,\\y=-1+2t,\end{cases}$ \ $t\in\mathbb R$.
 \end{tikzpicture}
 \end{center}
 \end{enumerate}
+
+
+\subsection{Метрические задачи. Измерение углов и расстояний}
+
+\subsubsection{Расстояние от точки до плоскости}
+
+$\rho(A,\alpha)={}?$ Дано $A\notin\alpha$.
+
+\lead{Идея:} вычисление сведем к вычислению отрезка в некотором треугольнике.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round,line join=round]
+\draw[fill=subteal!6] (-2,-.55)--(1.35,-.55)--(2,.45)--(-1.35,.45)--cycle;
+\node at (1.2,-.32) {$\alpha$}; \coordinate (A) at (.6,1.8); \coordinate (H) at (.6,0);
+\draw[->] (-1.1,0) node[below] {$B$}--(A) node[above] {$A$}; \draw[dashed] (-1.1,0)--(H);
+\draw[very thick,subteal] (A)--(H) node[midway,right] {$\rho$} node[below] {$H$};
+\draw (.45,0)--(.45,.15)--(.6,.15); \draw[->] (-.75,0)--(-.75,1.1) node[left] {$\vec n$};
+\path (current bounding box.south) ++(0,-.36) node[below,font=\small] {Проекция на нормаль};
+\end{tikzpicture}
+\end{center}
+
+\lead{Проблема:} основание перпендикуляра ($AH\perp\alpha$, $H\in\alpha$), как правило неизвестно.
+
+\lead{Идея:} для данной плоскости $(\alpha)$ найдем $B\in\alpha$, $\vec n\perp\alpha$ (нормаль).
+\[
+\begin{aligned}
+\triangle ABH\Rightarrow\rho
+&=|\overrightarrow{BA}|\cdot|\cos\varphi|\\
+&=|\overrightarrow{BA}|\cdot
+\frac{|(\overrightarrow{BA},\vec n)|}{|\overrightarrow{BA}|\cdot|\vec n|}.
+\end{aligned}
+\]
+Итак, получим
+\[
+\boxed{\rho=\frac{|(\overrightarrow{BA},\vec n)|}{|\vec n|}}\quad(1).
+\]
+В (1): $\rho=\rho(A,\alpha)$, $\vec n\perp\alpha$, $B\in\alpha$.
+
+\subsubsection{Расстояние между скрещивающимися прямыми}
+
+О. Прямые скрещиваются, если они не лежат в одной плоскости.
+
+\lead{Проблема:} как провести общий перпендикуляр к прямым.
+
+
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round,line join=round]
+\draw (-1.6,-.45)--(1.6,.45) node[right] {$a$}; \draw (-1.6,2)--(1.6,1.2) node[right] {$b$};
+\draw[very thick,subteal] (0,0) node[below] {$H_1$}--(0,1.6) node[midway,right] {$\rho$} node[above] {$H_2$};
+\draw (0,.14)--(.16,.185)--(.16,.045) (0,1.46)--(.16,1.42)--(.16,1.56);
+\path (current bounding box.south) ++(0,-.36) node[below,font=\small] {Общий перпендикуляр};
+\end{tikzpicture}
+\end{center}
+
+\lead{Идея:} сведем задачу к вычислению расстояния от точки до плоскости.
+
+Алгоритм
+
+1) Вычислим $\vec n\perp a$ и $b$ --- общая нормаль. Например, если $\vec q_a\parallel a$, $\vec q_b\parallel b$ --- направляющие векторы $a$ и $b$, $\Rightarrow\vec n=[\vec q_a,\vec q_b]$.
+
+2) Выберем плоскость $\alpha$: $a\in\alpha$, $\vec n\perp\alpha$.
+
+$\Downarrow$
+
+$b\parallel\alpha\Rightarrow$ найдем $\rho(a,b)=\rho(B,\alpha)$, $\forall B\in b$.
+
+
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round,line join=round]
+\draw[fill=subteal!6] (-2,-.55)--(1.35,-.55)--(2,.45)--(-1.35,.45)--cycle;
+\draw (-1.6,.18)--(1.47,-.28) node[above] {$a$};
+\draw (-1.65,1.09)--(1.65,2.1) node[right] {$b$};
+\draw[dashed] (-1.1,-.34)--(1.15,.35);
+\draw[very thick,subteal] (0,-.06)--(0,1.595) node[midway,right] {$\rho$};
+\draw (0,.09)--(.15,.067)--(.15,-.083);
+\node at (-1.32,-.35) {$\alpha$};
+\draw[->] (-1,.09)--(-1,1.1) node[left] {$\vec n$};
+\path (current bounding box.south) ++(0,-.36) node[below,font=\small] {Вспомогательная плоскость};
+\end{tikzpicture}
+\end{center}
+
+Пр.
+
+1) $O(0,0,0)$, $A(-2,3,4)$, $B(5,-1,0)$, $C(2,-6,7)$.
+
+$\rho(OA,BC)={}?$
+
+Решение.
+
+Принцип: $\rho$ --- это расстояние от $B$ до плоскости, проходящей через $OA\parallel BC$.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round,line join=round]
+\draw[fill=subteal!6] (-2,-.55)--(1.35,-.55)--(2,.45)--(-1.35,.45)--cycle;
+\draw (-1.6,.18)--(1.47,-.28) node[above] {$OA$};
+\draw (-1.65,1.09)--(1.65,2.1) node[right] {$BC$};
+\draw[dashed] (-1.1,-.34)--(1.15,.35);
+\draw[very thick,subteal] (0,-.06)--(0,1.595) node[midway,right] {$\rho$};
+\draw (0,.09)--(.15,.067)--(.15,-.083);
+\node at (-1.32,-.35) {$\alpha$};
+\fill (-1,.09) circle(1.4pt) node[below] {$O$}; \fill (.95,-.202) circle(1.4pt) node[below] {$A$};
+\fill (-.8,1.35) circle(1.4pt) node[above] {$B$}; \fill (.9,1.87) circle(1.4pt) node[above] {$C$};
+\draw[dashed] (-1,.09)--(-.8,1.35);
+\path (current bounding box.south) ++(0,-.36) node[below,font=\small] {Построение для прямых $OA$ и $BC$ (схематично)};
+\end{tikzpicture}
+\end{center}
+
+$\rho=\dfrac{|(\overrightarrow{OB},\vec n)|}{|\vec n|}$ --- ? $\vec n$ --- ?
+
+Вычислим
+\[
+\begin{aligned}
+\vec n&=[\overrightarrow{OA},\overrightarrow{BC}]
+=\begin{vmatrix}\vec i&\vec j&\vec k\\-2&3&4\\-3&-5&7\end{vmatrix}\\
+&=41\vec i+2\vec j+19\vec k.
+\end{aligned}
+\]
+$|\vec n|=\sqrt{2046}$.
+
+\lead{Ответ:} $\rho=\dfrac{203}{\sqrt{2046}}$.
+
+\lead{Замечание.} Допустим при вычислении по формуле (1) $\alpha$: $ax+by+cz+d=0\Rightarrow$ нормаль $\vec n=(a,b,c)\perp\alpha$.
+
+$A=(x_0,y_0,z_0)$; $B(x_1,y_1,z_1)\in\alpha$.
+
+$\Updownarrow$
+
+$ax_1+by_1+cz_1=-d$.
+\[
+\begin{aligned}
+(1)\Rightarrow \rho
+&=\frac{|a(x_0-x_1)+b(y_0-y_1)+c(z_0-z_1)|}{|\vec n|}\\
+&=\frac{|ax_0+by_0+cz_0-(ax_1+by_1+cz_1)|}{|\vec n|}.
+\end{aligned}
+\]
+\[
+\boxed{\rho=\frac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}}}\quad(2).
+\]
+\subsubsection{Расстояние между параллельными плоскостями}
+
+Расстояние между параллельными плоскостями сводится к измерению расстояния от точки до плоскости.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round,line join=round]
+\draw[fill=subteal!6] (-2,-.55)--(1.35,-.55)--(2,.45)--(-1.35,.45)--cycle;
+\begin{scope}[yshift=1.5cm]\draw[fill=subteal!6] (-2,-.55)--(1.35,-.55)--(2,.45)--(-1.35,.45)--cycle;\end{scope}
+\node at (1.2,-.3) {$\alpha$}; \node at (1.2,1.2) {$\beta$};
+\draw[very thick,subteal] (0,0) node[below] {$H$}--(0,1.5) node[midway,right] {$\rho$} node[above] {$B$};
+\draw (.15,0)--(.15,.15)--(0,.15);
+\path (current bounding box.south) ++(0,-.36) node[below,font=\small] {Параллельные плоскости};
+\end{tikzpicture}
+\end{center}
+
+Аналогично измеряется расстояние между $\parallel$ прямой и плоскостью --- самостоятельно.
+
+4) Расстояния на плоскости.
+
+1) От точки до прямой (см. пред. лекцию).
+
+2) Между $\parallel$ прямыми (самостоятельно).
+
+5) Расстояние от точки до прямой в пространстве.
+
+Как на плоскости для прямой с направляющим вектором.
+
+6) Измерение углов.
+
+Напомним, что:
+
+1) Углы между плоскостями = углы между их нормалями.
+
+2) Углы между прямыми --- это углы между их направ. векторами (на плоскости могут измеряться и как углы между нормалями).
+
+\section{Кривые и поверхности второго порядка}
+
+КВП --- кривые второго порядка.
+
+ПВП --- поверхности второго порядка.
+
+\lead{Идея:} мы установили:
+
+1) Любое линейное уравнение в пространстве --- это уравнение плоскости
+\[
+ax+by+cz+d=0.
+\]
+2) Любое линейное уравнение на плоскости --- определяет прямую
+\[
+ax+by+c=0.
+\]
+
+Более сложные уравнения --- это алгебраические уравнения порядка 2:
+
+1) На плоскости
+\[
+\underbrace{a_{11}x^2+a_{12}yx+a_{22}y^2}_{\text{квадратичная форма}}
++\underbrace{b_1x+b_2y}_{\text{линейная форма}}+c=0.\quad(1)
+\]
+$c$ --- свободный член.
+
+2) В пространстве
+\[
+\begin{aligned}
+&a_{11}x^2+a_{12}xy+a_{13}xz+a_{22}y^2+a_{23}yz+a_{33}z^2\\
+&\qquad{}+b_1x+b_2y+b_3z+c=0.\qquad(2)
+\end{aligned}
+\]
+Квадратичная форма. Линейная форма.
+
+\lead{Проблема:} основная задача ангема --- это изучение линий и поверхностей по их уравнениям. $\Rightarrow$ Изучение КВП (1) и ПВП (2) затруднительно, так как много переменных.
+
+\lead{Задача:} упростить (1), (2), в частности слагаемые со смешанными произведениями мешают выделить полные квадраты по неизвестным. $\Rightarrow$ Эти произведения хорошо сгруппировать $\Rightarrow$
+
+\lead{Идея:} для упрощения (1), (2) преобразуем уравнения за счет перехода к другой декартовой СК:
+
+Перенос начала + поворот осей с сохранением ортогональности $\Leftrightarrow$ движение декартова репера.
+
+\subsection{Матричная форма алгебраического уравнения порядка 2.}
+
+1) Рассмотрим (1).
+
+Преобразуем квадратичную форму
+\[
+\underbrace{a_{11}x^2+a_{12}xy+a_{22}y^2}_{\text{сумма произведений}}
+\]
+$\Downarrow$ сведем к скалярному произведению
+\[
+\begin{aligned}
+&\left(a_{11}x+\frac{a_{12}}2 y\right)x+
+\left(\frac{a_{12}}2x+a_{22}y\right)y\\
+&=\begin{pmatrix}a_{11}x+\frac{a_{12}}2 y\\
+\frac{a_{12}}2 x+a_{22}y\end{pmatrix}^{T}
+\binom{x}{y}=
+\end{aligned}
+\]
+Скалярные произведения строк матрицы $A$ на $x,y$.
+
+\[
+=\left(\begin{pmatrix}a_{11}&a_{12}/2\\a_{12}/2&a_{22}\end{pmatrix}\binom{x}{y}\right)^T\binom{x}{y}=(*).
+\]
+$A$ --- симметричная, $A^T=A$.
+
+Используем свойство транспонирования:
+\[
+(AB)^T=B^TA^T.
+\]
+\lead{Вывод:} в (1) квадратичная форма $X^TAX$, линейную форму тоже запишем с помощью скалярного произведения
+\[
+b_1x+b_2y=B^TX,\qquad B=\binom{b_1}{b_2}.
+\]
+Общий вывод: уравнение (1) --- это скалярное уравнение с двумя переменными на плоскости
+
+$\Rightarrow$ это уравнение некоторой кривой и уравнение имеет порядок 2. $\Rightarrow$ это уравнение КВП:
+\[
+\boxed{X^TAX+B^TX+c=0}\quad(1).
+\]
+2) Рассмотрим (2) --- это скалярное уравнение в пространстве $\Rightarrow$ уравнение некоторой поверхности, (2) содержит квадратичные слагаемые $\Rightarrow$ это уравнение порядка 2.
+
+Итак, (2) --- это уравнение ПВП.
+
+Аналогично пред. запишем в виде квадратного уравнения с векторным аргументом
+\[
+\boxed{X^TAX+B^TX+c=0}\quad(2).
+\]
+\[
+A=\begin{pmatrix}
+a_{11}&a_{12}/2&a_{13}/2\\
+a_{12}/2&a_{22}&a_{23}/2\\
+a_{13}/2&a_{23}/2&a_{33}
+\end{pmatrix},\quad X=\begin{pmatrix}x\\y\\z\end{pmatrix},\quad B=\begin{pmatrix}b_1\\b_2\\b_3\end{pmatrix}.
+\]
+
+$A^T=A$.
+
+\subsection{Преобразование уравнений второго порядка при переносе начала координат}
+
+Рассмотрим (1).
+
+Пока не важно это ПВП или КВП.
+
+Введем новые переменные со столбцом координат $X'$
+\[
+\boxed{X=X'+X_0}\quad(2).
+\]
+$(2)\Rightarrow X'=\vec0\Leftrightarrow X=X_0$.
+
+То есть (2) $\Leftrightarrow$ начало для новой СК переместили для $X_0$ для старой СК.
+
+$X=\begin{pmatrix}x\\y\\z\end{pmatrix},\quad X'=\begin{pmatrix}x'\\y'\\z'\end{pmatrix},\quad O'=X_0$.
+
+
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round,line join=round]
+\foreach \dx/\dy/\l in {-1/-.8/x,1.6/0/y,0/1.45/z}{
+\draw[->,gray] (0,0)--(\dx,\dy) node[black,at end,above left] {$\l$};
+\draw[->,subteal] (2,.5)--++(\dx,\dy) node[at end,above left] {$\l'$};}
+\draw[->,thick] (0,0) node[below] {$O$}--(2,.5) node[below] {$O'$} node[midway,above] {$X_0$};
+\path (current bounding box.south) ++(0,-.36) node[below,font=\small] {Перенос начала координат};
+\end{tikzpicture}
+\end{center}
+
+Подставим (2) в (1), выделим кв. и лин. формы от $X'$.
+\[
+\begin{aligned}
+&(X_0+X')^TA(X_0+X')+B^T(X_0+X')+c=\\
+&= \underbrace{X'^TAX'}_{\text{кв. форма}}+
+\underbrace{(X_0^TAX'+X'^TAX_0+B^TX')}_{\text{лин. форма}}\\
+&\quad+\underbrace{(X_0^TAX_0+B^TX_0+c)}_{\text{обозначим }c'}=0.\quad(3)
+\end{aligned}
+\]
+
+\lead{Идея!} выбрать $X_0$ так чтобы лин. форма обнулилась. Преобразуем лин. форму.
+
+Вынесем справа $X'$ $\Rightarrow$ применим алгебраическое свойство скалярного произведения $(a^Tb=b^Ta)$ (симметричность).
+\[
+X'^TAX_0=X_0^T\underbrace{(X'^TA)^T}_{A^T(X'^T)^T=AX'}.
+\]
+Итак, в (3) лин. форма $=(2X_0^TA+B^T)X'$.
+
+\lead{Вывод:} если $X_0$ --- это решение СЛАУ:
+\[
+\boxed{2X_0^TA=-B^T}\quad(4)
+\]
+то в преобразованном уравнении (3) лин. форма отсутствует.
+\[
+(4)\Leftrightarrow AX_0=-\tfrac12 B.
+\]
+Допустим $\det A\ne0$ (5).
+
+$\Downarrow$
+
+Перенесем начало координат в точку:
+\[
+\boxed{X_0=-\tfrac12 A^{-1}B}\quad(6).
+\]
+Тогда уравнение (3) примет вид:
+\[
+\boxed{X'^TAX'+c'=0}\quad(7).
+\]
+\lead{Вывод:} $(7)\Rightarrow$ Если $X'$ удовлетворяет (7), то $-X'$ также удовлетворяет (7).
+
+С геометрической точки зрения точки с координатами $X'$ и $-X'$ симметричны относительно начала координат.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round,line join=round]
+\draw[thick] (-1.75,-.7)--(1.75,.7);
+\foreach \x/\y/\n in {-1.5/-.6/{-X'},0/0/{O'},1.5/.6/{X'}}\fill (\x,\y) circle(1.6pt) node[above left] {$\n$};
+\foreach \x/\y in {-.75/-.3,.75/.3}\draw (\x-.04,\y+.1)--(\x+.04,\y-.1);
+\path (current bounding box.south) ++(0,-.36) node[below,font=\small] {Симметрия относительно $O'$};
+\end{tikzpicture}
+\end{center}
+
+С этой точки зрения (7) --- это линия или поверхность обладающая центром симметрии.
+
+При условии (5) линия или поверхность центральная.
+
+Центр находится по формуле (6).
+
+\lead{Замечание:} Если поверхность или линия не центральная, то СЛАУ (4) может быть несовместна. Тогда линия может иметь ось симметрии (смотри далее парабола).
+
+Поверхность может иметь ось или плоскость симметрии (например цилиндр, гиперболический параболоид).
+
+\subsection{Преобразование уравнений второго порядка при повороте системы координат}
+
+Чтобы уравнение порядка 2 приняло наиболее простой вид (каноническую форму). Мало преобразовать уравнение в удобной системе координат или преобразовать саму систему координат (СК).
+
+Например. Направить оси координат по осям симметрии линий и/или поверхн.
+
+Чтобы при преобразовании сохранился тип линии или поверхности, предъявить известные ограничения.
+
+То есть при преобразовании должны сохраниться расстояния между соотв. точками.
+
+Кроме того целесообразно выбрать линейные преобразования, то есть наиболее простые.
+
+1) Ортогональное преобразование.
+
+$\exists X$ --- это координатный столбец точки в исходной СК. $X'$ --- координатный столбец точки в новой СК. $U$ --- ортогональная матрица.
+\[
+U^{-1}=U^T\Leftrightarrow U^TU=E.
+\]
+Положим преобразование
+\[
+X'=U^TX\quad\Leftrightarrow\quad X=UX'.\quad(8)
+\]
+Здесь столбцы $U$ --- новые базисные векторы в старых координатах.\footnote{В рукописи в (8) записано $X'=UX$. При выбранном определении $U$ переход к новым координатам выполняется матрицей $U^T$.}
+
+\lead{Замечание.}
+\[
+\begin{aligned}
+&\text{Из }U^TU=E\Rightarrow\det(U^TU)=\det E=1.\\
+&\det U^T\cdot\det U,\qquad \det U^T=\det U.\\
+&(\det U)^2=1\Rightarrow\det U=\pm1.
+\end{aligned}
+\]
+Будем предполагать, что $\det U=1$.
+
+То есть (8) --- это преобразование первого рода, не изменяющее ориентацию тройки векторов.
+
+
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round,line join=round]
+\draw[dashed,gray] (0,-.2)--(0,1.95);
+\foreach \s in {-1,1}{
+\coordinate (A) at (\s*.48,.18); \coordinate (B) at (\s*1.72,.35); \coordinate (C) at (\s*.88,1.68);
+\draw[->,subteal] (A)--(B); \draw[->,subteal] (B)--(C); \draw[->,subteal] (C)--(A);}
+\node[below] at (-.48,.18) {$A$};\node[left] at (-1.72,.35) {$B$};\node[above] at (-.88,1.68) {$C$};
+\node[below] at (.48,.18) {$A'$};\node[right] at (1.72,.35) {$B'$};\node[above] at (.88,1.68) {$C'$};
+\path (current bounding box.south) ++(0,-.36) node[below,font=\small] {Ориентация при отражении};
+\end{tikzpicture}
+\end{center}
+
+Кроме того из условия $U^TU=E$ $\Rightarrow$ столбцы $U$ образуют ортонормированную систему векторов, то есть декартов базис, эти векторы являются направляющими векторами для новых координатных осей в прежнем базисе.
+
+Например, на плоскости (8) имеет вид
+\[
+\underbrace{\binom{x}{y}}_X=
+\underbrace{\begin{pmatrix}\cos\varphi&-\sin\varphi\\ \sin\varphi&\cos\varphi\end{pmatrix}}_{\vec i',\,\vec j'}\underbrace{\binom{x'}{y'}}_{X'} .
+\]
+Новые базисные вект.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round,line join=round]
+\draw[->] (-.55,0)--(2,0) node[right] {$x$}; \draw[->] (0,-.35)--(0,1.85) node[above] {$y$};
+\begin{scope}[rotate=32]\draw[->,thick,subteal] (0,0)--(1.9,0) node[right] {$x'$};\draw[->,thick,subteal] (0,0)--(0,1.6) node[left] {$y'$};\end{scope}
+\draw[->] (.8,0) arc(0:32:.8); \node at (1.07,.23) {$\varphi$};
+\path (current bounding box.south) ++(0,-.36) node[below,font=\small] {Поворот базиса};
+\end{tikzpicture}
+\end{center}
+
+Установим изометричность преобразования (8). Доказательство: пусть
+
+$\forall$ выберем $X_1,X_2\overset{(8)}{\Rightarrow}$ вычислим
+\[
+X'_1=U^TX_1,\qquad X'_2=U^TX_2.
+\]
+Измерим квадрат расстояния, через скалярное произведение в матричной форме
+\[
+\begin{aligned}
+\rho^2(X'_1,X'_2)&=(X'_2-X'_1)^T(X'_2-X'_1)=\\
+&\overset{(8)}=(U^TX_2-U^TX_1)^T(U^TX_2-U^TX_1)=\\
+&=(X_2-X_1)^TUU^T(X_2-X_1)=
+\end{aligned}
+\]
+По свойству скалярного квадрата. $U^TX_2-U^TX_1=U^T(X_2-X_1)$, $(AB)^T=B^TA^T$, $UU^T=E$.
+
+\[
+=(X_2-X_1)^T(X_2-X_1)=\rho^2(X_1,X_2).
+\]
+При ортогональном преобразовании (8) расстояние между соотв. точками сохраняется $\Rightarrow$ сохраняются геометрические свойства линий, фигур, поверхностей и тел.
+
+2) Ортогональное преобразование уравнения второго порядка.
+
+Подставим ортогональное преобразование (8) в (1).
+
+\lead{Замечание.} В 1872 г. Ф. Клейн предложил Эрлангенскую программу --- цель различных разделов геометрии --- это поиск инвариантов соотв. преобразований.
+
+Например евклидова геометрия изучает инварианты движений (параллельные переносы + поворот).
+
+Это величины углов и расстояний.
+
+$(8)\Rightarrow X=UX'\overset{(1)}\Rightarrow$
+\[
+(UX')^TA(UX')+B^TUX'+c=0.
+\]
+$(UX')^T=X'^TU^T$, $ U^T=U^{-1}$.
+\[
+\underbrace{X'^T\underbrace{U^TAU}_{A'}X'}_{\text{квадратичная форма}}
++\underbrace{\underbrace{B^TU}_{B'^T}X'}_{\text{линейная форма}}+\underbrace{c}_{c'}=0.\quad(9)
+\]
+Рассмотрим новую матрицу коэффициентов $A'$ для квадратичной формы. Она определяет основные свойства уравнения второго порядка.
+
+Используем свойство определителя
+\[
+\det A'=\det U^T\cdot\det A\cdot\det U=\det A.
+\]
+$\det U^T=\det U=1$, так как $U$ ортогональная.
+
+\lead{Вывод:} инвариант ортогонального преобразования уравнения порядка 2 --- это определитель матрицы коэффициентов квадратичной формы --- инвариант.
+
+\lead{Идея:} классифицировать геометрические свойства кривых и поверхностей с помощью $\det A$.
+
+\lead{Замечание.} При изучении ХУ мы обнаружили:
+
+1) Симметрическая матрица имеет только вещественные собственные значения, их произведение $=\det$.
+
+2) Если $A$ симметрическая, то есть $A^T=A$. И $U$ --- это ортогональная матрица, у которой столбцы это нормированные собственные векторы $A$, то $U^TAU=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$, спектр $A$.
+
+ХУ: $\det(A-\lambda E)=0$.
+
+\lead{Идея:} Чтобы (9) приобрело наиболее простой вид в преобразовании (8) выберем матрицу $U$, у которой столбцы --- это нормированные собственные векторы матрицы $A$.
+
+Тогда (9):
+\[
+X'^T\underbrace{\begin{pmatrix}\lambda_1&0&0\\0&\lambda_2&0\\0&0&\lambda_3\end{pmatrix}}_{A'}X'+B'^TX'+c'=0.
+\]
+Для поверхности.
+\[
+A'=\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}\quad\text{для уравнения линии}.
+\]
+Итак, с алгебраической точки зрения преобразование (8) позволяет привести (1) к виду (9) так, что в уравнении исключены произведения различных координат.
+
+Ур. ПВП
+
+\[
+\lambda_1x'^2+\lambda_2y'^2+\lambda_3z'^2+b'_1x'+b'_2y'+b'_3z'+c=0.
+\]
+Ур. КВП при $z'=0$.
+
+$\Downarrow$
+
+В этом уравнении легко выделить полные квадраты по переменным и окончательно получить наиболее простой (канонический) вид уравнения.
+
+2) С геометрической точки зрения
+
+Преобразование (8) --- это движение, а именно поворот осей декартовой СК, при котором новые оси координат параллельны осям симметрии кривых или поверхностей.
+
+Направляющие векторы новых осей --- это собственные векторы матрицы $A$.
+
+3) Общий вывод: если уравнение (1) преобразовать с помощью $X=X_0+UX'$.
+
+$(6)$, затем $(8)$. $U^T=U^{-1}$, $\det U=1$.
+
+то (1) приобретает каноническую форму.
+
+\subsection{Преобразование уравнения КВП к канонической форме}
+\[
+\underbrace{\binom{x}{y}^{T}
+\begin{pmatrix}a_{11}&a_{12}/2\\a_{12}/2&a_{22}\end{pmatrix}
+\binom{x}{y}}_{\text{квадратичная форма}}+
+\binom{b_1}{b_2}^T\binom{x}{y}+c=0.
+\]
+$X,\ A,\ X,\ B,\ X$.
+
+Для $A$ вычисли!
+
+1) $\lambda_1,\lambda_2$ --- спектр --- это корни ХУ:
+\[
+\det(A-\lambda E)=0
+\quad\Updownarrow\quad
+\lambda^2-\underbrace{\operatorname{tr} A}_{a_{11}+a_{22}}\lambda+\det A=0.\quad(2)
+\]
+2) Соотв. собственные векторы.
+
+\[
+\binom{u_{11}}{u_{21}}=\binom{\cos\varphi}{\sin\varphi},\quad
+\binom{u_{12}}{u_{22}}=\binom{-\sin\varphi}{\cos\varphi}.
+\]
+Решив СЛАУ
+\[
+(A-\lambda E)u=\binom00.
+\]
+Затем, строим ортогональную матрицу поворота осей на угол $\varphi$
+\[
+U=\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}.
+\]
+Исключим в (1) произведение «$xy$» с помощью преобразования
+\[
+\binom{x}{y}=U\binom{x'}{y'}
+\]
+то есть приведем (1) к виду
+\[
+\lambda_1x'^2+\lambda_2y'^2+b'_1x'+b'_2y'+c'=0.\quad(3)
+\]
+
+\lead{Вывод:} Различие типов КВП получаем в зависимости от знака инварианта.
+\[
+\det A=\lambda_1\lambda_2.
+\]
+1) $\det A>0\Rightarrow$ КВП эллипс.
+
+2) $\det A<0\Rightarrow$ КВП гипербола.
+
+3) $\det A=0\Rightarrow$ парабола.
+
+\emph{По знаку определителя определяем тип невырожденной кривой. Вырожденные случаи проверяем отдельно.}
+
+Приведение КВП к канонической форме в случае эллипса или гиперболы (центральные КВП).
+
+\section{Исследование КВП по их каноническим уравнениям}
+
+\subsection{Элементарные свойства КВП}
+
+Рассмотрим эллипс (Э): $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$.
+
+Вопрос: как выглядит КВП.
+
+1) Для любой точки $(x,y)\in\text{Э}$: $(-x,y)\in\text{Э}$, $(x,-y)\in\text{Э}$,
+
+$(-x,-y)\in\text{Э}$.
+
+$\Rightarrow$ Вывод: Э симметричен относительно:
+
+1) $O_y$\qquad 2) $O_x$\qquad 3) $O$.
+
+2) $\text{Э}\Rightarrow x^2=a^2(1-y^2/b^2)\le a^2\Rightarrow |x|\le a$.
+
+Аналогично: $|y|\le b$.
+
+\lead{Вывод:} Э лежит в прямоугольнике
+$\left\{\begin{aligned}-a&\le x\le a\\-b&\le y\le b\end{aligned}\right.$
+
+Так как оси координат --- это оси симметрии и $(\pm a,0);(0,\pm b)\in\text{Э}$, то эти точки естественно называть вершинами.
+
+Рассмотрим Э в I четверти
+\[
+y=\tfrac ba\sqrt{a^2-x^2}.
+\]
+Функция убывает на $[0,a]$. Соединим вершины $A(a,0)$ и $B(0,b)$. Малая полуось равна $b$, большая --- $a$.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.94]
+\draw[->] (-2.15,0)--(2.2,0) node[right] {$x$};
+\draw[->] (0,-1.45)--(0,1.5) node[above] {$y$};
+\draw[dashed,gray] (-1.6,-1) rectangle (1.6,1);
+\draw[thick,dashed,subteal] (0,0) ellipse (1.6 and 1);
+\draw[thick,subteal] (1.6,0) arc(0:90:1.6 and 1);
+\fill (1.6,0) circle (1.5pt) node[below right] {$A(a,0)$};
+\fill (0,1) circle (1.5pt) node[above right] {$B(0,b)$};
+\node[below left] at (-1.6,0) {$-a$};
+\node[below left] at (0,-1) {$-b$};
+\end{tikzpicture}
+\end{center}
+
+Остальные построим ввиду симметрии.
+
+Г --- гипербола $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$.
+
+1) $\forall(x,y)\in\text{Г}\Rightarrow(-x,y),(x,-y),(-x,-y)\in\text{Г}\Rightarrow$
+
+$\Rightarrow$ Г симметрична относительно $O_y,O_x,O\Rightarrow$
+
+$\Rightarrow$ достаточно построить Г в I четверти и отобразить симметрично.
+
+2) $\dfrac{x^2}{a^2}=1+\dfrac{y^2}{b^2}\Rightarrow x^2\ge a^2\Rightarrow |x|\ge a$.
+
+$(\pm a;0)\in\text{Г}$ --- вершины.
+
+\lead{Вывод:} Г лежит в полуплоскостях $x\le -a$ и $x\ge a$.
+
+3) Найдем пересечение Г с прямой $y=kx\Rightarrow$ из уравнения Г:
+\[
+\frac{x^2}{a^2}-\frac{k^2x^2}{b^2}=1\Rightarrow
+x^2=\frac{a^2b^2}{b^2-k^2a^2}.
+\]
+$\exists$ если $b^2-k^2a^2>0$. $\Downarrow$
+
+$\boxed{|k|<b/a}$ --- условие, при котором наклонная прямая $y=kx$ пересекает Г.
+
+Допустим: $b^2-k^2a^2\to0\Rightarrow x^2=\dfrac{a^2b^2}{b^2-k^2a^2}\to+\infty\Rightarrow$
+$\Rightarrow y=kx\to\infty$.
+
+\lead{Вывод:} Г лежит в двух секторах ограниченных прямыми $y=\pm\dfrac ba x$, которые являются асимптотами.
+
+
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.94]
+\draw[->] (-2.2,0)--(2.2,0) node[right] {$x$};
+\draw[->] (0,-1.54)--(0,1.54) node[above] {$y$};
+\draw[dashed,gray] (-2,-1.3)--(2,1.3) node[above right,black] {$y=\frac ba x$};
+\draw[dashed,gray] (-2,1.3) node[above left,black] {$y=-\frac ba x$} --(2,-1.3);
+\draw[dashed,gray] (-1,-.65) rectangle (1,.65);
+\node[above left,font=\scriptsize] at (0,.65) {$b$};
+\node[below left,font=\scriptsize] at (0,-.65) {$-b$};
+\node[below left,font=\scriptsize] at (-1,0) {$-a$};
+\foreach \s in {-1,1}{\draw[thick,subteal,domain=-1.24:1.24,samples=45] plot ({\s*cosh(\x)},{.65*sinh(\x)});}
+\fill (1,0) circle (1.5pt) node[below right] {$a$};
+\end{tikzpicture}
+\end{center}
+
+\lead{Замечание:} гиперболы Г и $xy=1\Leftrightarrow y=\dfrac1x$ сводятся к канонической, если оси координат повернуть на $\varphi=45^\circ$.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round,line join=round]
+\draw[->,gray] (-2.15,0)--(2.24,0) node[right,black] {$x$};\draw[->,gray] (0,-1.45)--(0,1.54) node[above,black] {$y$};
+\draw[dashed] (-1.4,-1.4)--(1.4,1.4) node[right] {$x'$};\draw[dashed] (1.4,-1.4)--(-1.4,1.4) node[left] {$y'$};
+\foreach \s in {-1,1}{\draw[thick,subteal,domain=.42:1.9,samples=40] plot ({\s*\x},{\s*.57/\x});}
+\draw (.75,0) arc(0:45:.75); \node at (1.04,.23) {$45^\circ$};
+\path (current bounding box.south) ++(0,-.36) node[below,font=\small] {Равносторонняя гипербола};
+\end{tikzpicture}
+\end{center}
+
+П --- парабола\quad $y^2=2px$.
+
+1) $\forall(x,y)\in\text{П}\Rightarrow(x,-y)\in\text{П}\Rightarrow$
+
+\lead{Вывод:} П симметрична относительно $O_x$.
+
+2) $(2px)\ge0$ и $(0,0)\in\text{П}$ --- вершина.
+
+3) $y=\pm\sqrt{2px}\to y=\sqrt{2px}$.
+
+Возрастает при $p>0,\ x>0$
+
+или убывает при $p<0,\ x<0$.
+
+В итоге с учетом симметрии получаем вид П.
+
+$p>0$\hfill $p<0$.
+
+
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round,line join=round]
+\foreach \s/\off/\lab in {1/0/{p>0},-1/3/{p<0}}{
+\begin{scope}[xshift=\off cm]
+\draw[->,gray] (-1.32,0)--(1.35,0) node[right,black] {$x$};\draw[->,gray] (0,-1.36)--(0,1.35) node[above,black] {$y$};
+\draw[thick,subteal,domain=-1.24:1.24,samples=40] plot ({\s*.65*\x*\x},{\x});
+\node at (0,-1.66) {$\lab$};\end{scope}}
+\path (current bounding box.south) ++(0,-.36) node[below,font=\small] {Направление ветвей параболы};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Характеристические свойства эллипса и гиперболы. Фокусные расстояния}
+
+Рассмотрим Э.
+
+$\boxed{c>0:\ c^2=a^2-b^2}$\qquad $\boxed{\varepsilon=c/a}$ --- эксцентриситет.
+
+(!) Всегда можно считать $a>b$, стоит повернуть эллипс на $90^\circ$.
+
+(?) Как изменится форма Э при $\varepsilon\to0$; $\varepsilon\to1$.
+
+Введем две точки $F_1(c,0),\, F_2(-c,0)$ --- фокусы.
+
+Измерим расстояние
+
+$M\in\text{Э},\quad r_1=\rho(M,F_2),\quad r_2=\rho(M,F_1)$.
+
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round,line join=round]
+\draw[->,gray] (-2.15,0)--(2.24,0) node[right,black] {$x$};\draw[->,gray] (0,-1.45)--(0,1.54) node[above,black] {$y$};
+\draw[thick,subteal] (0,0) ellipse (1.6 and 1.0583005244258363);
+\coordinate (M) at (0.8,0.916515138991168); \coordinate (F) at (1.2,0);
+\foreach \x/\lab in {1.2/1,-1.2/2}\fill (\x,0) circle(1.5pt) node[below] {$F_{\lab}$};
+\draw[thick,orange!80!black] (-1.2,0)--(M) node[midway,above] {$r_2$}--(F) node[midway,right] {$r_2$};
+\fill (M) circle(1.6pt) node[above right] {$M$};
+\path (current bounding box.south) ++(0,-.36) node[below,font=\small] {Фокальные радиусы эллипса};
+\end{tikzpicture}
+\end{center}
+
+\[
+M\in\text{Э}\Rightarrow \frac{x^2}{a^2}+\frac{y^2}{b^2}=1
+\Rightarrow y^2=b^2(1-x^2/a^2).
+\]
+\[
+\begin{aligned}
+r_1^2&=(x+c)^2+y^2=x^2+2cx+c^2+b^2-\tfrac{b^2}{a^2}x^2=\\
+&=(1-\tfrac{b^2}{a^2})x^2+2cx+a^2=(a+\varepsilon x)^2.
+\end{aligned}
+\]
+$c^2+b^2=a^2$, $c^2/a^2=\varepsilon^2$.
+
+$r_1=|a+\varepsilon x|\Rightarrow r_1=a+\varepsilon x$.
+
+$>0$ т. к. $0<\varepsilon<1$; $-a\le x\le a$.
+
+Аналогично самостоятельно!
+\[
+r_2=a-\varepsilon x.
+\]
+\[
+M\in\text{Э}\Leftrightarrow r_1+r_2=2a.
+\]
+\lead{Доказательство:} $\Rightarrow$ доказали! то есть для любой точки Э сумма расстояний до фокусов = большой оси.
+
+$\Leftarrow$ самостоятельно.
+
+Дано: $M$: $r_1+r_2=2a$.
+
+Надо доказать что координаты $M$ удовлетворяют уравнению Э.
+\[
+\underbrace{\sqrt{(x-c)^2+y^2}}_{|MF_1|}
++\underbrace{\sqrt{(x+c)^2+y^2}}_{|MF_2|}=2a
+\Rightarrow\text{ сами}.
+\]
+\lead{Замечание:} ХС $\Rightarrow$ как нарисовать Э. Карандаш. Нить.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\draw[thick,subteal] (0,0) ellipse (2 and 1.4);
+\coordinate (M) at (.6,1.336);
+\coordinate (F1) at (1.428,0);
+\coordinate (F2) at (-1.428,0);
+\draw[orange!80!black,thick] (F1)--(M)--(F2);
+\fill (F1) circle(1.5pt) node[below] {$F_1$};
+\fill (F2) circle(1.5pt) node[below] {$F_2$};
+\fill (M) circle(1.5pt) node[above] {карандаш};
+\node[right] at (1.02,.68) {нить};
+\end{tikzpicture}
+\end{center}
+
+Рассмотрим Г. Измерим расстояние от точки $M(x,y)\in\text{Г}$ до фокуса $F_1(c,0),F_2(-c,0)$.
+\[
+\boxed{c^2=a^2+b^2}.
+\]
+Определим эксцентриситет $\boxed{\varepsilon=c/a}$.
+
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round,line join=round]
+\draw[->,gray] (-2.15,0)--(2.24,0) node[right,black] {$x$};\draw[->,gray] (0,-1.45)--(0,1.54) node[above,black] {$y$};
+\foreach \s in {-1,1}{\draw[thick,subteal,domain=-1.23:1.23,samples=40] plot ({\s*cosh(\x)},{.75*sinh(\x)});}
+\coordinate (M) at (1.5625,0.9004393458889943); \coordinate (F) at (1.25,0);
+\foreach \x/\lab in {1.25/1,-1.25/2}\fill (\x,0) circle(1.5pt) node[below] {$F_{\lab}$};
+\draw[thick,orange!80!black] (-1.25,0)--(M) node[midway,above] {$r_2$}--(F) node[midway,right] {$r_1$};
+\fill (M) circle(1.6pt) node[above left] {$M$};
+\path (current bounding box.south) ++(0,-.36) node[below,font=\small] {Фокальные радиусы гиперболы};
+\end{tikzpicture}
+\end{center}
+
+\[
+\begin{aligned}
+r_1^2&=(x-c)^2+y^2,\quad y^2=b^2(x^2/a^2-1)\ \leftarrow\text{Г}\\
+&=(1+\tfrac{b^2}{a^2})x^2-2cx+c^2-b^2.
+\end{aligned}
+\]
+$1+b^2/a^2=c^2/a^2=\varepsilon^2$; $c^2-b^2=a^2$.
+
+Итак $r_1^2=(a-\varepsilon x)^2$.
+\[
+r_1=\begin{cases}\varepsilon x-a,&\text{если }x\ge a\\
+a-\varepsilon x,&\text{если }x\le -a.\end{cases}
+\]
+
+Аналогично самостоятельно получить
+\[
+r_2=|a+\varepsilon x|=
+\begin{cases}a+\varepsilon x,&\text{если }x\ge a\\
+-(a+\varepsilon x),&\text{если }x\le -a.\end{cases}
+\]
+\lead{Вывод:} ХС Г
+
+$M\in\text{Г}\Leftrightarrow |r_1-r_2|=2a$.
+
+\lead{Доказательство.} $\Rightarrow$ доказано, то есть для любой точки Г модуль разности расстояний до двух данных точек (фокусов) постоянна = большой оси.
+
+$\Leftarrow$
+
+\subsection{Характеристические свойства КВП. Фокус и директриса}
+
+Рассмотрим Э и две вертикальные прямые $x=\pm a/\varepsilon$ --- директрисы.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round,line join=round]
+\draw[->,gray] (-2.15,0)--(2.24,0) node[right,black] {$x$};\draw[->,gray] (0,-1.45)--(0,1.54) node[above,black] {$y$};
+\draw[thick,subteal] (0,0) ellipse (1.6 and 1.0583005244258363);
+\coordinate (M) at (0.8,0.916515138991168); \coordinate (F) at (1.2,0);
+\foreach \x/\lab in {1.2/1,-1.2/2}\fill (\x,0) circle(1.5pt) node[below] {$F_{\lab}$};
+\foreach \s/\n in {1/1,-1/2}{\draw[dashed] (\s*2.1333333333333337,-1.28)--(\s*2.1333333333333337,1.42) node[above] {$D_{\n}$};}
+\coordinate (H) at (2.1333333333333337,0.916515138991168);\draw[thick,orange!80!black] (F)--(M)--(H); \fill (H) circle(1.4pt) node[above right] {$H$};
+\draw (2.1333333333333337,0.826515138991168)--(2.043333333333334,0.826515138991168)--(2.043333333333334,0.916515138991168);
+\fill (M) circle(1.6pt) node[above right] {$M$};
+\path (current bounding box.south) ++(0,-.36) node[below,font=\small] {Директрисы эллипса};
+\end{tikzpicture}
+\end{center}
+
+ХС: отношение расстояния от любой точки эллипса до ближайшего фокуса к расстоянию до ближайшей директрисы постоянно и равно $\varepsilon$.
+
+Верно и обратное:
+\[
+\boxed{\frac{|MF|}{|MD|}=\varepsilon}\quad(*)
+\]
+Обратное: если это так для некоторой кривой то кривая Э.
+
+\lead{Доказательство.}
+
+Допустим ближайший фокус $F_1$, тогда
+\[
+\underbrace{|MF_1|=a-\varepsilon x}_{\text{предыдущее ХС}}.
+\]
+$|MD|=\dfrac a\varepsilon-x$ так как $MD\parallel O_x$.
+\[
+\frac{|MF_1|}{|MD|}=\frac{a-\varepsilon x}{a/\varepsilon-x}=\varepsilon.
+\]
+
+Для $MF_2$ самостоятельно.
+
+Рассмотрим Г. Для нее справедливо такое же по форме ХС: $(*)$.
+
+Обратное проверить самостоятельно.
+
+\lead{Доказательство:} $M\in\text{Г}$ и $F_1$ --- ближайший фокус.
+
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,line cap=round,line join=round]
+\draw[->,gray] (-2.15,0)--(2.24,0) node[right,black] {$x$};\draw[->,gray] (0,-1.45)--(0,1.54) node[above,black] {$y$};
+\foreach \s in {-1,1}{\draw[thick,subteal,domain=-1.23:1.23,samples=40] plot ({\s*cosh(\x)},{.75*sinh(\x)});}
+\coordinate (M) at (1.5625,0.9004393458889943); \coordinate (F) at (1.25,0);
+\foreach \x/\lab in {1.25/1,-1.25/2}\fill (\x,0) circle(1.5pt) node[below] {$F_{\lab}$};
+\foreach \s/\n in {1/1,-1/2}{\draw[dashed] (\s*0.8,-1.28)--(\s*0.8,1.42) node[above] {$D_{\n}$};}
+\coordinate (H) at (0.8,0.9004393458889943);\draw[thick,orange!80!black] (F)--(M)--(H); \fill (H) circle(1.4pt) node[above left] {$H$};
+\draw (0.8,0.8104393458889944)--(0.89,0.8104393458889944)--(0.89,0.9004393458889943);
+\fill (M) circle(1.6pt) node[above left] {$M$};
+\path (current bounding box.south) ++(0,-.36) node[below,font=\small] {Директрисы гиперболы};
+\end{tikzpicture}
+\end{center}
+
+\[
+MF_1^2=(a-\varepsilon x)^2\quad\text{из пред. ХС}
+\]
+\[
+MD^2=(a/\varepsilon-x)^2.
+\]
+
+\[
+\frac{MF_1^2}{MD^2}=\frac{(a-\varepsilon x)^2}{(a/\varepsilon-x)^2}
+=\varepsilon^2\Rightarrow(*).
+\]
+Аналогично, если ближайший фокус $F_2$.
+
+Рассмотрим П: $y^2=2px$.
+
+$p>0$ для определенности.
+\[
+\boxed{\begin{gathered}
+F(p/2,0)\text{ --- фокус}\\
+x=-p/2\text{ --- директриса}
+\end{gathered}}
+\]
+ХС П\quad $\forall M\in\text{П}:\ \dfrac{|MF|}{|MD|}=1$.
+
+Верно и обратное (самостоятельно).
+
+Докажем.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+\draw[->] (-1.1,0)--(2.6,0) node[right] {$x$};
+\draw[->] (0,-1.75)--(0,1.95) node[above] {$y$};
+\draw[dashed] (-.5,-1.7)--(-.5,1.75) node[above] {$D$};
+\draw[thick,subteal,domain=-1.7:1.75,samples=45] plot ({.5*\x*\x},{\x});
+\coordinate (M) at (1.125,1.5); \coordinate (H) at (-.5,1.5); \coordinate (F) at (.5,0);
+\draw[thick,orange!80!black] (H)--(M)--(F);
+\draw (-.5,1.38)--(-.38,1.38)--(-.38,1.5);
+\fill (M) circle (1.5pt) node[right] {$M$}; \fill (H) circle (1.5pt) node[left] {$H$};
+\fill (F) circle (1.5pt) node[below] {$F$}; \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+
+\[
+\begin{aligned}
+|MF|^2&=(x-p/2)^2+y^2=x^2-px+p^2/4+2px=\\
+&=x^2+px+p^2/4=(x+p/2)^2.
+\end{aligned}
+\]
+$\Downarrow$
+
+$\boxed{MF=x+p/2}$ т. к. $x\ge0$, $p>0$.
+
+$MD\parallel O_x\Rightarrow\boxed{|MD|=x-(-p/2)=x+p/2}$.
+
+Итак, $\boxed{\dfrac{|MF|}{|MD|}=1}$\quad $**$.
+
+Докажем обратное.
+
+$\exists M\in\text{К}$ --- некоторая кривая и выполнено равенство $**$. Доказать, что К имеет такое же уравнение как П.
+
+$MF^2=(x-p/2)^2+y^2$
+
+$MD^2=(x+p/2)^2$ и
+
+\[
+\begin{aligned}
+**\Rightarrow (x-p/2)^2+y^2&=(x+p/2)^2\\
+x^2-px+p^2/4+y^2&=x^2+px+p^2/4\Rightarrow
+\end{aligned}
+\]
+\[
+y^2=2px\ \text{--- уравнение К}\Rightarrow\text{К это П}.
+\]
+
+\subsection{Оптические свойства КВП}\emph{В рукописи на этом месте записан заголовок темы.}
 
 \end{document}
